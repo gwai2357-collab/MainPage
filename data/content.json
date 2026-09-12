@@ -1,58 +1,2192 @@
 [
   {
-    "imagePath": "image/image_0014_1440x1600.png",
-    "caption": "첫 번째 작품입니다.",
-    "detailCaption": "이 작품은 2026년에 제작된 첫 번째 시리즈입니다.\n선과 면의 교차를 통해 공간감을 표현했습니다."
+    "postId": "A-1",
+    "workNumber": "A-1_001",
+    "category": "project",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/A-project/1-villa2.0/A-1_001_image_view_scale2.0.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 2.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathMobileThumb": "contents/A-project/1-villa2.0/A-1_001_image_view_scale2.0_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/1-villa2.0/A-1_001_image_view_scale2.0_thumb_gallery.png",
+    "srcPathThumb": "contents/A-project/1-villa2.0/A-1_001_image_view_scale2.0_thumb.png"
   },
   {
-    "imagePath": "image/placidplace-sky-4583_512.gif",
-    "caption": "움직이는 GIF 테스트",
-    "detailCaption": "이 GIF는 움직이는 이미지입니다."
+    "postId": "A-1",
+    "workNumber": "A-1_002",
+    "category": "project",
+    "order": 1,
+    "type": "drawing",
+    "srcPath": "contents/A-project/1-villa2.0/A-1_002_drawing_section_scale2.0.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 2.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathMobileThumb": "contents/A-project/1-villa2.0/A-1_002_drawing_section_scale2.0_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/1-villa2.0/A-1_002_drawing_section_scale2.0_thumb_gallery.png",
+    "srcPathThumb": "contents/A-project/1-villa2.0/A-1_002_drawing_section_scale2.0_thumb.png"
   },
   {
-    "imagePath": "image/susan-lu4esm-grass-854_512.gif",
-    "caption": "움직이는 GIF 테스트 3",
-    "detailCaption": "이 GIF는 움직이는 이미지입니다."
+    "postId": "A-1",
+    "workNumber": "A-1_003",
+    "category": "project",
+    "order": 1,
+    "type": "drawing",
+    "srcPath": "contents/A-project/1-villa2.0/A-1_003_drawing_plan_scale2.0_hide.png",
+    "srcPathDark": null,
+    "showInMain": false,
+    "mainDisplayScale": 2.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathMobileThumb": "contents/A-project/1-villa2.0/A-1_003_drawing_plan_scale2.0_hide_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/1-villa2.0/A-1_003_drawing_plan_scale2.0_hide_thumb_gallery.png",
+    "srcPathThumb": "contents/A-project/1-villa2.0/A-1_003_drawing_plan_scale2.0_hide_thumb.png"
   },
   {
-    "imagePath": "image/mxj_files-star-26586.gif",
-    "caption": "움직이는 GIF 테스트 4",
-    "detailCaption": "이 GIF는 움직이는 이미지입니다."
+    "postId": "A-1",
+    "workNumber": "A-1_004",
+    "category": "project",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/A-project/1-villa2.0/A-1_004_image_render.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/1-villa2.0/A-1_004_image_render_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/1-villa2.0/A-1_004_image_render_thumb_focus.png"
   },
   {
-    "imagePath": "image/image_0544_2550x800.png",
-    "caption": "다섯 번째 작품입니다.",
-    "detailCaption": "이 작품은 2026년에 제작된 다섯 번째 시리즈입니다.\n선과 면의 교차를 통해 공간감을 표현했습니다."
+    "postId": "A-2",
+    "workNumber": "A-2_001",
+    "category": "project",
+    "order": 2,
+    "type": "image",
+    "srcPath": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_001_image_main_scale3.0.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 3.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathMobileThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_001_image_main_scale3.0_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_001_image_main_scale3.0_thumb_gallery.png",
+    "srcPathThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_001_image_main_scale3.0_thumb.png"
   },
   {
-    "imagePath": "image/sergeigussev-waterfall-26552_512.gif",
-    "caption": "움직이는 GIF 테스트 6",
-    "detailCaption": "이 GIF는 움직이는 이미지입니다."
+    "postId": "A-2",
+    "workNumber": "A-2_002",
+    "category": "project",
+    "order": 2,
+    "type": "image",
+    "srcPath": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_002_image_concept.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_002_image_concept_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_002_image_concept_thumb_focus.png"
   },
   {
-    "imagePath": "image/image_0018_2550x800.png",
-    "caption": "움직이는 GIF 테스트 7",
-    "detailCaption": "이 GIF는 움직이는 이미지입니다."
+    "postId": "A-2",
+    "workNumber": "A-2_003",
+    "category": "project",
+    "order": 2,
+    "type": "image",
+    "srcPath": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_003_image_axon_scale1.5.jpg",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 3.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathGalleryThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_003_image_axon_scale1.5_thumb_gallery.jpg",
+    "srcPathThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_003_image_axon_scale1.5_thumb.jpg"
   },
   {
-    "imagePath": "image/susan-lu4esm-grass-854_512.gif",
-    "caption": "움직이는 GIF 테스트 8",
-    "detailCaption": "이 GIF는 움직이는 이미지입니다."
-  },
-   {
-    "imagePath": "image/image_0119_2550x800.png",
-    "caption": "움직이는 GIF 테스트 7",
-    "detailCaption": "이 GIF는 움직이는 이미지입니다."
+    "postId": "A-2",
+    "workNumber": "A-2_004",
+    "category": "project",
+    "order": 2,
+    "type": "image",
+    "srcPath": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_004_image_reuse.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_004_image_reuse_thumb.png"
   },
   {
-    "imagePath": "image/image_0620_2550x1200.png",
-    "caption": "움직이는 GIF 테스트 8",
-    "detailCaption": "이 GIF는 움직이는 이미지입니다."
+    "postId": "A-2",
+    "workNumber": "A-2_005",
+    "category": "project",
+    "order": 2,
+    "type": "image",
+    "srcPath": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_005_image_behind.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_005_image_behind_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_005_image_behind_thumb_focus.png"
   },
   {
-    "imagePath": "image/sergeigussev-waterfall-26552_512.gif",
-    "caption": "움직이는 GIF 테스트 9",
-    "detailCaption": "이 GIF는 움직이는 이미지입니다."
+    "postId": "A-2",
+    "workNumber": "A-2_006",
+    "category": "project",
+    "order": 2,
+    "type": "image",
+    "srcPath": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_006_image_behind.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_006_image_behind_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_006_image_behind_thumb_focus.png"
+  },
+  {
+    "postId": "A-2",
+    "workNumber": "A-2_007",
+    "category": "project",
+    "order": 2,
+    "type": "image",
+    "srcPath": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_007_image_behind.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_007_image_behind_thumb.png"
+  },
+  {
+    "postId": "A-2",
+    "workNumber": "A-2_008",
+    "category": "project",
+    "order": 2,
+    "type": "image",
+    "srcPath": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_008_image_behind.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_008_image_behind_thumb.png"
+  },
+  {
+    "postId": "A-2",
+    "workNumber": "A-2_009",
+    "category": "project",
+    "order": 2,
+    "type": "image",
+    "srcPath": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_009_image_behind.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_009_image_behind_thumb.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_001",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_001_image_Mode1.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_001_image_Mode1_thumb.JPG",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_001_image_Mode1_thumb_focus.JPG"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_002",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_002_image_Mode2.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_002_image_Mode2_thumb.JPG",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_002_image_Mode2_thumb_focus.JPG"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_003",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_003_image_Mode3.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_003_image_Mode3_thumb.JPG",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_003_image_Mode3_thumb_focus.JPG"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_004",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_004_image_Mode4.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_004_image_Mode4_thumb.JPG",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_004_image_Mode4_thumb_focus.JPG"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_005",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_005_image_Mode5.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_005_image_Mode5_thumb.JPG",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_005_image_Mode5_thumb_focus.JPG"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_006",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_006_image_Mode6.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_006_image_Mode6_thumb.JPG",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_006_image_Mode6_thumb_focus.JPG"
+  },
+  {
+    "postId": "A-4",
+    "workNumber": "A-4",
+    "category": "project",
+    "order": 4,
+    "type": "drawing",
+    "srcPath": "contents/A-project/4-DetailWorkShop/A-4_drawing_roofGreenDetail_scale2.0.png",
+    "srcPathDark": "contents/A-project/4-DetailWorkShop/A-4_drawing_roofGreenDetail_scale2.0_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 2.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathMobileThumb": "contents/A-project/4-DetailWorkShop/A-4_drawing_roofGreenDetail_scale2.0_thumb_mobile.png",
+    "srcPathDarkMobileThumb": "contents/A-project/4-DetailWorkShop/A-4_drawing_roofGreenDetail_scale2.0_dark_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/4-DetailWorkShop/A-4_drawing_roofGreenDetail_scale2.0_thumb_gallery.png",
+    "srcPathDarkGalleryThumb": "contents/A-project/4-DetailWorkShop/A-4_drawing_roofGreenDetail_scale2.0_dark_thumb_gallery.png",
+    "srcPathThumb": "contents/A-project/4-DetailWorkShop/A-4_drawing_roofGreenDetail_scale2.0_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/4-DetailWorkShop/A-4_drawing_roofGreenDetail_scale2.0_dark_thumb.png"
+  },
+  {
+    "postId": "A-6",
+    "workNumber": "A-6_001",
+    "category": "project",
+    "order": 6,
+    "type": "image",
+    "srcPath": "contents/A-project/6-OverlapOnTheNakWon/A-6_001_image_NakWonview1.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_001_image_NakWonview1_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_001_image_NakWonview1_thumb_focus.png"
+  },
+  {
+    "postId": "A-6",
+    "workNumber": "A-6_002",
+    "category": "project",
+    "order": 6,
+    "type": "image",
+    "srcPath": "contents/A-project/6-OverlapOnTheNakWon/A-6_002_image_NakWonview2.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_002_image_NakWonview2_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_002_image_NakWonview2_thumb_focus.png"
+  },
+  {
+    "postId": "A-6",
+    "workNumber": "A-6_003",
+    "category": "project",
+    "order": 6,
+    "type": "image",
+    "srcPath": "contents/A-project/6-OverlapOnTheNakWon/A-6_003_image_NakWonview3.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_003_image_NakWonview3_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_003_image_NakWonview3_thumb_focus.png"
+  },
+  {
+    "postId": "A-6",
+    "workNumber": "A-6_004",
+    "category": "project",
+    "order": 6,
+    "type": "image",
+    "srcPath": "contents/A-project/6-OverlapOnTheNakWon/A-6_004_image_NakWonview4.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_004_image_NakWonview4_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_004_image_NakWonview4_thumb_focus.png"
+  },
+  {
+    "postId": "A-6",
+    "workNumber": "A-6_005",
+    "category": "project",
+    "order": 6,
+    "type": "image",
+    "srcPath": "contents/A-project/6-OverlapOnTheNakWon/A-6_005_image_Mode1.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_005_image_Mode1_thumb.JPG",
+    "srcPathFocusThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_005_image_Mode1_thumb_focus.JPG"
+  },
+  {
+    "postId": "A-6",
+    "workNumber": "A-6_006",
+    "category": "project",
+    "order": 6,
+    "type": "image",
+    "srcPath": "contents/A-project/6-OverlapOnTheNakWon/A-6_006_image_Mode2.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_006_image_Mode2_thumb.JPG",
+    "srcPathFocusThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_006_image_Mode2_thumb_focus.JPG"
+  },
+  {
+    "postId": "A-7",
+    "workNumber": "A-7_001",
+    "category": "project",
+    "order": 7,
+    "type": "image",
+    "srcPath": "contents/A-project/7-Serendipity/A-7_001_image_concept.png",
+    "srcPathDark": "contents/A-project/7-Serendipity/A-7_001_image_concept_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/7-Serendipity/A-7_001_image_concept_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/7-Serendipity/A-7_001_image_concept_dark_thumb.png"
+  },
+  {
+    "postId": "A-7",
+    "workNumber": "A-7_002",
+    "category": "project",
+    "order": 7,
+    "type": "image",
+    "srcPath": "contents/A-project/7-Serendipity/A-7_002_image_site.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/7-Serendipity/A-7_002_image_site_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/7-Serendipity/A-7_002_image_site_thumb_focus.png"
+  },
+  {
+    "postId": "A-7",
+    "workNumber": "A-7_003",
+    "category": "project",
+    "order": 7,
+    "type": "image",
+    "srcPath": "contents/A-project/7-Serendipity/A-7_003_image_designKey.png",
+    "srcPathDark": "contents/A-project/7-Serendipity/A-7_003_image_designKey_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/7-Serendipity/A-7_003_image_designKey_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/7-Serendipity/A-7_003_image_designKey_dark_thumb.png"
+  },
+  {
+    "postId": "A-7",
+    "workNumber": "A-7_005",
+    "category": "project",
+    "order": 7,
+    "type": "image",
+    "srcPath": "contents/A-project/7-Serendipity/A-7_005_image_main.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/7-Serendipity/A-7_005_image_main_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/7-Serendipity/A-7_005_image_main_thumb_focus.png"
+  },
+  {
+    "postId": "A-7",
+    "workNumber": "A-7_007",
+    "category": "project",
+    "order": 7,
+    "type": "image",
+    "srcPath": "contents/A-project/7-Serendipity/A-7_007_image_behind.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/7-Serendipity/A-7_007_image_behind_thumb.png"
+  },
+  {
+    "postId": "A-7",
+    "workNumber": "A-7_008",
+    "category": "project",
+    "order": 7,
+    "type": "image",
+    "srcPath": "contents/A-project/7-Serendipity/A-7_008_image_behind.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/7-Serendipity/A-7_008_image_behind_thumb.png"
+  },
+  {
+    "postId": "A-7",
+    "workNumber": "A-7_009",
+    "category": "project",
+    "order": 7,
+    "type": "image",
+    "srcPath": "contents/A-project/7-Serendipity/A-7_009_image_behind.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/7-Serendipity/A-7_009_image_behind_thumb.png"
+  },
+  {
+    "postId": "A-7",
+    "workNumber": "A-7_010",
+    "category": "project",
+    "order": 7,
+    "type": "image",
+    "srcPath": "contents/A-project/7-Serendipity/A-7_010_image_behind.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/7-Serendipity/A-7_010_image_behind_thumb.png"
+  },
+  {
+    "postId": "A-7",
+    "workNumber": "A-7_011",
+    "category": "project",
+    "order": 7,
+    "type": "image",
+    "srcPath": "contents/A-project/7-Serendipity/A-7_011_image_behind.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/7-Serendipity/A-7_011_image_behind_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/7-Serendipity/A-7_011_image_behind_thumb_focus.png"
+  },
+  {
+    "postId": "A-8",
+    "workNumber": "A-8_001",
+    "category": "project",
+    "order": 8,
+    "type": "image",
+    "srcPath": "contents/A-project/8-LiquidHerth/A-8_001_image_context.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/8-LiquidHerth/A-8_001_image_context_thumb.png"
+  },
+  {
+    "postId": "A-8",
+    "workNumber": "A-8_002",
+    "category": "project",
+    "order": 8,
+    "type": "image",
+    "srcPath": "contents/A-project/8-LiquidHerth/A-8_002_image_concept.png",
+    "srcPathDark": "contents/A-project/8-LiquidHerth/A-8_002_image_concept_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/8-LiquidHerth/A-8_002_image_concept_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/8-LiquidHerth/A-8_002_image_concept_dark_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/8-LiquidHerth/A-8_002_image_concept_thumb_focus.png",
+    "srcPathDarkFocusThumb": "contents/A-project/8-LiquidHerth/A-8_002_image_concept_dark_thumb_focus.png"
+  },
+  {
+    "postId": "A-8",
+    "workNumber": "A-8_003",
+    "category": "project",
+    "order": 8,
+    "type": "drawing",
+    "srcPath": "contents/A-project/8-LiquidHerth/A-8_003_drawing_detailPlan_scale2.0.png",
+    "srcPathDark": "contents/A-project/8-LiquidHerth/A-8_003_drawing_detailPlan_scale2.0_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 2.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathMobileThumb": "contents/A-project/8-LiquidHerth/A-8_003_drawing_detailPlan_scale2.0_thumb_mobile.png",
+    "srcPathDarkMobileThumb": "contents/A-project/8-LiquidHerth/A-8_003_drawing_detailPlan_scale2.0_dark_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/8-LiquidHerth/A-8_003_drawing_detailPlan_scale2.0_thumb_gallery.png",
+    "srcPathDarkGalleryThumb": "contents/A-project/8-LiquidHerth/A-8_003_drawing_detailPlan_scale2.0_dark_thumb_gallery.png",
+    "srcPathThumb": "contents/A-project/8-LiquidHerth/A-8_003_drawing_detailPlan_scale2.0_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/8-LiquidHerth/A-8_003_drawing_detailPlan_scale2.0_dark_thumb.png"
+  },
+  {
+    "postId": "A-8",
+    "workNumber": "A-8_004",
+    "category": "project",
+    "order": 8,
+    "type": "drawing",
+    "srcPath": "contents/A-project/8-LiquidHerth/A-8_004_drawing_detailSection_scale2.0.png",
+    "srcPathDark": "contents/A-project/8-LiquidHerth/A-8_004_drawing_detailSection_scale2.0_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 2.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathMobileThumb": "contents/A-project/8-LiquidHerth/A-8_004_drawing_detailSection_scale2.0_thumb_mobile.png",
+    "srcPathDarkMobileThumb": "contents/A-project/8-LiquidHerth/A-8_004_drawing_detailSection_scale2.0_dark_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/8-LiquidHerth/A-8_004_drawing_detailSection_scale2.0_thumb_gallery.png",
+    "srcPathDarkGalleryThumb": "contents/A-project/8-LiquidHerth/A-8_004_drawing_detailSection_scale2.0_dark_thumb_gallery.png",
+    "srcPathThumb": "contents/A-project/8-LiquidHerth/A-8_004_drawing_detailSection_scale2.0_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/8-LiquidHerth/A-8_004_drawing_detailSection_scale2.0_dark_thumb.png"
+  },
+  {
+    "postId": "A-8",
+    "workNumber": "A-8_005",
+    "category": "project",
+    "order": 8,
+    "type": "drawing",
+    "srcPath": "contents/A-project/8-LiquidHerth/A-8_005_drawing_Section_scale3.0.png",
+    "srcPathDark": "contents/A-project/8-LiquidHerth/A-8_005_drawing_Section_scale3.0_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 3.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathMobileThumb": "contents/A-project/8-LiquidHerth/A-8_005_drawing_Section_scale3.0_thumb_mobile.png",
+    "srcPathDarkMobileThumb": "contents/A-project/8-LiquidHerth/A-8_005_drawing_Section_scale3.0_dark_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/8-LiquidHerth/A-8_005_drawing_Section_scale3.0_thumb_gallery.png",
+    "srcPathDarkGalleryThumb": "contents/A-project/8-LiquidHerth/A-8_005_drawing_Section_scale3.0_dark_thumb_gallery.png"
+  },
+  {
+    "postId": "A-8",
+    "workNumber": "A-8_006",
+    "category": "project",
+    "order": 8,
+    "type": "image",
+    "srcPath": "contents/A-project/8-LiquidHerth/A-8_006_image_view.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/8-LiquidHerth/A-8_006_image_view_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/8-LiquidHerth/A-8_006_image_view_thumb_focus.png"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_002",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_002_image_massModel1.jpg",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_002_image_massModel1_thumb.jpg",
+    "srcPathFocusThumb": "contents/A-project/10-LandLand/A-10_002_image_massModel1_thumb_focus.jpg"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_003",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_003_image_massModel2.jpg",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_003_image_massModel2_thumb.jpg",
+    "srcPathFocusThumb": "contents/A-project/10-LandLand/A-10_003_image_massModel2_thumb_focus.jpg"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_004",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_004_image_massModel3.jpg",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_004_image_massModel3_thumb.jpg",
+    "srcPathFocusThumb": "contents/A-project/10-LandLand/A-10_004_image_massModel3_thumb_focus.jpg"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_005",
+    "category": "project",
+    "order": 10,
+    "type": "drawing",
+    "srcPath": "contents/A-project/10-LandLand/A-10_005_drawing_section_scale2.0.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 2.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathMobileThumb": "contents/A-project/10-LandLand/A-10_005_drawing_section_scale2.0_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/10-LandLand/A-10_005_drawing_section_scale2.0_thumb_gallery.png",
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_005_drawing_section_scale2.0_thumb.png"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_006",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_006_image_view1.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_006_image_view1_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/10-LandLand/A-10_006_image_view1_thumb_focus.png"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_007",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_007_image_view2.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_007_image_view2_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/10-LandLand/A-10_007_image_view2_thumb_focus.png"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_008",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_008_image_view3.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_008_image_view3_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/10-LandLand/A-10_008_image_view3_thumb_focus.png"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_009",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_009_image_view4.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_009_image_view4_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/10-LandLand/A-10_009_image_view4_thumb_focus.png"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_010",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_010_image_view5.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_010_image_view5_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/10-LandLand/A-10_010_image_view5_thumb_focus.png"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_011",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_011_image_view6.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_011_image_view6_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/10-LandLand/A-10_011_image_view6_thumb_focus.png"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_012",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_012_image_view7.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_012_image_view7_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/10-LandLand/A-10_012_image_view7_thumb_focus.png"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_013",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_013_image_conceptAxo_scale2.5.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 2.5,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathMobileThumb": "contents/A-project/10-LandLand/A-10_013_image_conceptAxo_scale2.5_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/10-LandLand/A-10_013_image_conceptAxo_scale2.5_thumb_gallery.png",
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_013_image_conceptAxo_scale2.5_thumb.png"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_014",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_014_image_structuretAxo.png",
+    "srcPathDark": "contents/A-project/10-LandLand/A-10_014_image_structuretAxo_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_014_image_structuretAxo_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/10-LandLand/A-10_014_image_structuretAxo_dark_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/10-LandLand/A-10_014_image_structuretAxo_thumb_focus.png",
+    "srcPathDarkFocusThumb": "contents/A-project/10-LandLand/A-10_014_image_structuretAxo_dark_thumb_focus.png"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_015",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_015_image_massModel4.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_015_image_massModel4_thumb.JPG",
+    "srcPathFocusThumb": "contents/A-project/10-LandLand/A-10_015_image_massModel4_thumb_focus.JPG"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_016",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_016_image_Model1.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_016_image_Model1_thumb.JPG",
+    "srcPathFocusThumb": "contents/A-project/10-LandLand/A-10_016_image_Model1_thumb_focus.JPG"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_017",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_017_image_Model2.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_017_image_Model2_thumb.JPG",
+    "srcPathFocusThumb": "contents/A-project/10-LandLand/A-10_017_image_Model2_thumb_focus.JPG"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_018",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_018_image_Model3.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_018_image_Model3_thumb.JPG",
+    "srcPathFocusThumb": "contents/A-project/10-LandLand/A-10_018_image_Model3_thumb_focus.JPG"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_019",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_019_image_Model4.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_019_image_Model4_thumb.JPG",
+    "srcPathFocusThumb": "contents/A-project/10-LandLand/A-10_019_image_Model4_thumb_focus.JPG"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_020",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_020_image_Model5.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_020_image_Model5_thumb.JPG",
+    "srcPathFocusThumb": "contents/A-project/10-LandLand/A-10_020_image_Model5_thumb_focus.JPG"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_021",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_021_image_Model6.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_021_image_Model6_thumb.JPG",
+    "srcPathFocusThumb": "contents/A-project/10-LandLand/A-10_021_image_Model6_thumb_focus.JPG"
+  },
+  {
+    "postId": "A-10",
+    "workNumber": "A-10_022",
+    "category": "project",
+    "order": 10,
+    "type": "image",
+    "srcPath": "contents/A-project/10-LandLand/A-10_022_image_Model7.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/10-LandLand/A-10_022_image_Model7_thumb.JPG",
+    "srcPathFocusThumb": "contents/A-project/10-LandLand/A-10_022_image_Model7_thumb_focus.JPG"
+  },
+  {
+    "postId": "B-3",
+    "workNumber": "B-3_002",
+    "category": "story",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/B-story/3-aSoundIdeaInASoundDream/B-3_002_story_behind.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/B-story/3-aSoundIdeaInASoundDream/B-3_002_story_behind_thumb.png"
+  },
+  {
+    "postId": "B-3",
+    "workNumber": "B-3_003",
+    "category": "story",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/B-story/3-aSoundIdeaInASoundDream/B-3_003_story_behind.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/B-story/3-aSoundIdeaInASoundDream/B-3_003_story_behind_thumb.png"
+  },
+  {
+    "postId": "B-3",
+    "workNumber": "B-3_004",
+    "category": "story",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/B-story/3-aSoundIdeaInASoundDream/B-3_004_story_behind.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/B-story/3-aSoundIdeaInASoundDream/B-3_004_story_behind_thumb.png"
+  },
+  {
+    "postId": "B-3",
+    "workNumber": "B-3_005",
+    "category": "story",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/B-story/3-aSoundIdeaInASoundDream/B-3_005_story_behind.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/B-story/3-aSoundIdeaInASoundDream/B-3_005_story_behind_thumb.png"
+  },
+  {
+    "postId": "B-4",
+    "workNumber": "B-4_001",
+    "category": "story",
+    "order": 4,
+    "type": "image",
+    "srcPath": "contents/B-story/4-wallChalenge/B-4_001_image_context1_hide.png",
+    "srcPathDark": null,
+    "showInMain": false,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/B-story/4-wallChalenge/B-4_001_image_context1_hide_thumb.png",
+    "srcPathFocusThumb": "contents/B-story/4-wallChalenge/B-4_001_image_context1_hide_thumb_focus.png"
+  },
+  {
+    "postId": "B-4",
+    "workNumber": "B-4_002",
+    "category": "story",
+    "order": 4,
+    "type": "image",
+    "srcPath": "contents/B-story/4-wallChalenge/B-4_002_image_context2_hide.png",
+    "srcPathDark": null,
+    "showInMain": false,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/B-story/4-wallChalenge/B-4_002_image_context2_hide_thumb.png",
+    "srcPathFocusThumb": "contents/B-story/4-wallChalenge/B-4_002_image_context2_hide_thumb_focus.png"
+  },
+  {
+    "postId": "B-4",
+    "workNumber": "B-4_003",
+    "category": "story",
+    "order": 4,
+    "type": "image",
+    "srcPath": "contents/B-story/4-wallChalenge/B-4_003_image_context3_hide.png",
+    "srcPathDark": null,
+    "showInMain": false,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/B-story/4-wallChalenge/B-4_003_image_context3_hide_thumb.png",
+    "srcPathFocusThumb": "contents/B-story/4-wallChalenge/B-4_003_image_context3_hide_thumb_focus.png"
+  },
+  {
+    "postId": "B-4",
+    "workNumber": "B-4_004",
+    "category": "story",
+    "order": 4,
+    "type": "image",
+    "srcPath": "contents/B-story/4-wallChalenge/B-4_004_image_context4.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/B-story/4-wallChalenge/B-4_004_image_context4_thumb.png"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_001",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_001_image_temp.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_001_image_temp_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_001_image_temp_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_002",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_002_image_temp.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_002_image_temp_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_002_image_temp_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_003",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_003_image_temp.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_003_image_temp_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_003_image_temp_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_004",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_004_image_temp.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_004_image_temp_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_004_image_temp_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_005",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_005_image_temp_scale0.5.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 0.5,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_005_image_temp_scale0.5_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_005_image_temp_scale0.5_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_006",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_006_image_temp.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_006_image_temp_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_006_image_temp_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_007",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_007_image_temp_scale0.5.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 0.5,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_007_image_temp_scale0.5_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_007_image_temp_scale0.5_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_009",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_009_image_temp.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_009_image_temp_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_009_image_temp_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_010",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_010_image_temp.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_010_image_temp_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_010_image_temp_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_011",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_011_image_temp.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_011_image_temp_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_011_image_temp_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_012",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_012_image_temp.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_012_image_temp_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_012_image_temp_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_013",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_013_image_temp.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_013_image_temp_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_013_image_temp_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_014",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_014_image_temp.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_014_image_temp_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_014_image_temp_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_015",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_015_image_temp.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_015_image_temp_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_015_image_temp_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_016",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_016_image_temp.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_016_image_temp_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_016_image_temp_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_017",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_017_image_temp.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_017_image_temp_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_017_image_temp_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_018",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_018_image_temp.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_018_image_temp_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_018_image_temp_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_019",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_019_image_temp.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_019_image_temp_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_019_image_temp_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_020",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_020_image_temp.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_020_image_temp_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_020_image_temp_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_021",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_021_image_temp.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_021_image_temp_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_021_image_temp_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_022",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_022_image_temp.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_022_image_temp_thumb.JPG",
+    "srcPathFocusThumb": "contents/C-diary/1/C-1_022_image_temp_thumb_focus.JPG"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_023",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_023_image_temp.jpg",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": []
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_024",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_024_image_temp.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_024_image_temp_thumb.png"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_025",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_025_image_temp.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_025_image_temp_thumb.png"
+  },
+  {
+    "postId": "C-1",
+    "workNumber": "C-1_026",
+    "category": "diary",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/C-diary/1/C-1_026_image_temp.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/C-diary/1/C-1_026_image_temp_thumb.png"
   }
-
 ]

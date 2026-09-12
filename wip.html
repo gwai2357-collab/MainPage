@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ㅈㅏㄱㅡㄱㄱㅗㅏㅂㅏㄴㅇㅡㅇ - 준비중</title>
+    <link rel="stylesheet" href="font/pretendardvariable.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+    <style>
+        /* 준비 중 텍스트용 전용 CSS */
+        #wip-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            color: #999;
+            z-index: 10;
+            pointer-events: none; /* 마우스 간섭 방지 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <div id="haze-overlay" style="opacity: 0.85;"></div>
+
+    <!-- 타이틀 -->
+    <h1 id="main-title">ㅈㅏㄱㅡㄱㄱㅗㅏㅂㅏㄴㅇㅡㅇ</h1>
+
+    <!-- 중앙 텍스트 -->
+    <div id="wip-message">준비중입니다</div>
+
+    <!-- p5 캔버스 컨테이너 -->
+    <div id="canvas-container"></div>
+
+    <!-- 우측 하단 컨트롤: 메인 페이지와 동일한 햄버거 메뉴 구조 — 단, 이 페이지엔 갤러리/자동재생
+         기능이 없으므로 모드 전환·자동재생 버튼은 뺀다(언어/카메라/사운드만). -->
+    <div id="bottom-right-controls">
+        <div id="hamburger-menu-panel">
+            <button id="lang-toggle-btn" class="icon-btn lang-btn" type="button" title="언어 전환" aria-label="언어 전환" data-i18n-title-en="Switch language">EN</button>
+            <button id="camera-share-btn" class="icon-btn" type="button" title="사진 찍어 공유하기" aria-label="사진 찍어 공유하기" data-i18n-title-en="Take &amp; share a photo">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" stroke-linejoin="round"/>
+                    <circle cx="12" cy="13" r="3.2"/>
+                </svg>
+            </button>
+            <button id="sound-toggle-btn" class="icon-btn" type="button" title="사운드" aria-label="사운드 켜기/끄기" data-i18n-title-en="Sound on/off">
+                <svg class="icon-sound-off" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke-linejoin="round"/>
+                    <line x1="23" y1="9" x2="17" y2="15" stroke-linecap="round"/>
+                    <line x1="17" y1="9" x2="23" y2="15" stroke-linecap="round"/>
+                </svg>
+                <svg class="icon-sound-on" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke-linejoin="round"/>
+                    <path d="M15.5 8.5a5 5 0 0 1 0 7" stroke-linecap="round"/>
+                    <path d="M19 5.5a9.5 9.5 0 0 1 0 13" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+        <button id="hamburger-menu-btn" class="icon-btn" type="button" title="메뉴" aria-label="메뉴" data-i18n-title-en="Menu">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <line class="icon-hamburger-line1" x1="4" y1="7" x2="20" y2="7" stroke-linecap="round"/>
+                <line class="icon-hamburger-line2" x1="4" y1="12" x2="20" y2="12" stroke-linecap="round"/>
+                <line class="icon-hamburger-line3" x1="4" y1="17" x2="20" y2="17" stroke-linecap="round"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- 촬영 모드: 16:9 크롭 박스(좌우로만 드래그) + 촬영/취소 버튼 -->
+    <div id="camera-crop-guide">
+        <button id="camera-exit-btn" type="button" title="촬영 모드 나가기" aria-label="촬영 모드 나가기" data-i18n-title-en="Exit capture mode">&times;</button>
+        <div id="camera-crop-box" class="crop-guide-box"></div>
+        <div id="camera-bottom-controls">
+            <div id="camera-ratio-toggle">
+                <button type="button" id="ratio-btn-9-16" class="ratio-toggle-option active" data-ratio-w="9" data-ratio-h="16">9:16</button>
+                <button type="button" id="ratio-btn-16-9" class="ratio-toggle-option" data-ratio-w="16" data-ratio-h="9">16:9</button>
+            </div>
+            <button id="camera-capture-btn" type="button" title="촬영하기" aria-label="촬영하기" data-i18n-title-en="Capture"></button>
+        </div>
+    </div>
+
+    <!-- 촬영 결과 팝업: 다운로드 / 인스타 스토리 공유 -->
+    <div id="cameraResultPopup" class="guestbook-overlay" style="display: none;">
+        <div class="pebble-guestbook camera-result-card">
+            <button id="cameraResultCloseBtn" class="guestbook-close-btn">✕</button>
+            <h3 class="guestbook-title" data-i18n-en="Captured photo">촬영한 사진</h3>
+            <img id="cameraResultImg" class="camera-result-img" alt="촬영된 사진 미리보기">
+            <button id="cameraDownloadBtn" class="guestbook-submit-btn" data-i18n-en="Download">다운로드</button>
+            <button id="cameraShareBtn" class="guestbook-submit-btn camera-share-secondary" data-i18n-en="Post to Instagram Story">인스타 스토리에 올리기</button>
+        </div>
+    </div>
+
+    <!-- 웹사이트 배경음악 오디오 태그 -->
+    <audio id="bgm" src="./audio/bgm.mp3" loop preload="auto"></audio>
+
+    <!-- 스크립트 로드 (가벼운 페이지 전용 구성) -->
+    <script src="js/main.js"></script>
+    <script src="js/CameraCapture.js"></script>
+    <script src="js/HouseChar.js"></script>
+    <script src="js/hand_cursor_lines.js"></script>
+    <script src="js/CustomCursor.js"></script>
+    <script src="js/wip.js"></script>
+    <script src="js/CursorOverlay.js"></script>
+</body>
+</html>

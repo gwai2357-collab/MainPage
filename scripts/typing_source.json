@@ -1,0 +1,20 @@
+[
+  {
+    "id": "B-4",
+    "text": "오늘은 유난히 하늘이 맑았다",
+    "fontPath": "scripts/local_fonts/[실제폰트].ttf",
+    "fontSize": 32,
+    "textColor": "#000000",
+    "maxWidthPx": 400,
+    "outputDir": "image",
+    "outputPrefix": "typing_B4",
+    "category": "story",
+    "order": 4,
+    "mainDisplayScale": 1.0,
+    "caption": "",
+    "detailCaption": "",
+    "link": null,
+    "tags": [],
+    "step": 1
+  }
+]

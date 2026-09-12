@@ -1,0 +1,37 @@
+[
+  {
+    "postId": "B-5",
+    "workNumber": "B-5",
+    "style": "box",
+    "category": "story",
+    "order": 5,
+    "text": "모든 국민은 신속한 재판을 받을 권리를 가진다. 형사피고인은 상당한 이유가 없는 한 지체없이 공개재판을 받을 권리를 가진다.",
+    "link": "https://example.com/story/5",
+    "showInMain": true,
+    "mainDisplayScale": 1.2,
+    "tags": []
+  },
+
+  {
+    "postId": "B-5",
+    "workNumber": "B-5",
+    "style": "box",
+    "category": "story",
+    "order": 5,
+    "text": "건축물의 복원이란, 그 건축물을 일찍이 과거의 어떤 시기에도 존재한 적이 없었던, 하나의 통합된 상태로 만드는 것이다",
+    "showInMain": true,
+    "mainDisplayScale": 1.6,
+    "tags": []
+  },
+  
+  {
+    "postId": "B-5",
+    "workNumber": "B-5",
+    "category": "story",
+    "order": 5,
+    "text": "국가원로자문회의의 의장은 직전대통령이 된다. 다만, \n 직전대통령이 없을 때에는 대통령이 지명한다.",
+    "showInMain": true,
+    "mainDisplayScale": 1.6,
+    "tags": []
+  }
+]

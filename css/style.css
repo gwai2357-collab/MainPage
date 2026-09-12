@@ -4,10 +4,12 @@ html, body {
     width: 100vw !important;
     height: 100vh !important;
     overflow: hidden !important;
+    overscroll-behavior: none; /* 💡 pull-to-refresh 및 스크롤 체이닝(바운스) 차단 */
     background-color: #ffffff;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     user-select: none;
     -webkit-user-select: none;
+    -webkit-touch-callout: none; /* 💡 iOS 롱프레스 시 뜨는 선택/공유 콜아웃 메뉴 차단 */
 }
 
 #canvas-container {
@@ -17,6 +19,9 @@ html, body {
     width: 100vw !important;
     height: 100vh !important;
     z-index: 1 !important;
+    touch-action: none; /* 💡 브라우저 자체 핀치줌/스크롤과 충돌 방지 — 모든 제스처는 JS가 직접 처리 */
+    overscroll-behavior: none;
+    -webkit-touch-callout: none;
 }
 
 #main-title {
@@ -26,6 +31,13 @@ html, body {
     z-index: 9999 !important;
     color: #2c3036 !important;
     margin: 0 !important;
+}
+
+/* 💡 h1 기본 폰트 크기(브라우저 기본값 2em)가 좁은 화면에서는 그대로 넘쳐서, 화면 폭에 비례하는
+   크기로 줄인다. body.is-mobile-layout은 window.isNarrowViewport와 동일한 시점에 실린다. */
+body.is-mobile-layout #main-title {
+    /* 화면 폭에 비례해서 줄어들지만, 너무 작아지거나(가독성) 커지지(768px 경계 근처) 않게 상하한 */
+    font-size: clamp(16px, 4.5vw, 28px) !important;
 }
 
 /* ================= 집 캐릭터 팝업 ================= */
@@ -58,12 +70,15 @@ html, body {
     position: absolute;
     top: 8px;
     right: 12px;
+    width: 40px; height: 40px; /* 💡 글자 크기만큼만 잡히던 히트영역을 모바일 터치 가능한 크기로 확대 */
+    display: flex; align-items: center; justify-content: center;
     background: none;
     border: none;
     font-size: 1.5rem;
     font-weight: bold;
     color: #000000;
     cursor: pointer;
+    touch-action: manipulation;
 }
 
 /* ================= 조약돌 방명록 팝업 ================= */
@@ -92,9 +107,12 @@ html, body {
 .guestbook-close-btn {
     position: absolute;
     top: 16px; right: 16px;
+    width: 40px; height: 40px; /* 💡 글자 크기만큼만 잡히던 히트영역을 모바일 터치 가능한 크기로 확대 */
+    display: flex; align-items: center; justify-content: center;
     background: none; border: none;
     font-size: 18px; font-weight: bold;
     cursor: pointer; color: #000;
+    touch-action: manipulation;
 }
 
 .guestbook-title {
@@ -138,9 +156,13 @@ html, body {
 }
 
 .image-modal-close-btn {
-    position: absolute; top: 10px; right: 20px;
+    position: absolute; top: 4px; right: 8px;
+    /* 💡 글자 크기(32px)만큼만 히트영역이 잡혀서 모바일에서 탭이 잘 안 먹었음 — 실제 버튼 박스를 넉넉하게 확보 */
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
     background: none; border: none; font-size: 32px;
     font-weight: bold; cursor: pointer; color: #333;
+    touch-action: manipulation;
 }
 
 #detail-modal-img {
@@ -161,14 +183,15 @@ html, body {
 }
 
 .image-modal-more-btn {
-    margin-top: 20px; 
+    margin-top: 20px;
     padding: 10px 36px;
-    background-color: #2c3036; 
+    background-color: #2c3036;
     color: #ffffff;
-    text-decoration: none; 
+    text-decoration: none;
     border-radius: 8px;
     font-size: 0.9rem;
-    font-weight: bold; 
+    font-weight: bold;
+    touch-action: manipulation;
     transition: background 0.2s;
 }
 
@@ -177,35 +200,26 @@ html, body {
 }
 
 /* ================= 커스텀 커서 ================= */
-/* 진짜 마우스 숨기기 (단, 글자 입력창은 제외) */
-body, button, a, img, canvas {
-    cursor: none !important; 
+/* 진짜 마우스는 텍스트 입력창(I-beam)만 빼고 어디서든 전부 숨긴다 — 개별 요소(button/a/div/span 등)를
+   일일이 나열하는 대신 전체 선택자(*)로 잡아서, 나중에 어떤 요소가 자체 cursor:pointer/grab 같은
+   스타일을 갖고 있어도(예: .mode-toggle-option, .crop-guide-box) 항상 이 규칙이 이긴다. */
+* {
+    cursor: none !important;
 }
 
-#custom-cursor {
-    position: fixed;
-    top: 0; left: 0;
-    width: 20px; height: 20px;
-    background-color: #333; /* 1. 기본 상태: 까만 동그라미 */
-    border-radius: 50%;
-    pointer-events: none; /* 커서가 클릭을 방해하지 않도록 통과시킴 */
-    z-index: 9999999; /* 화면 제일 위로 */
-    transform: translate(-50%, -50%); /* 마우스 끝점에 동그라미 중심 맞추기 */
-    transition: width 0.15s ease, height 0.15s ease, background-color 0.15s ease;
+/* 💡 유일한 예외: 글자 입력창. input/textarea는 위 전체 선택자보다 상세도가 높아 이 규칙이 이긴다.
+   (p5가 그리는 커스텀 손 커서도 js/CustomCursor.js가 이 요소들 위에서는 아예 그리지 않는다 —
+   둘이 겹쳐 보이지 않도록) */
+input, textarea {
+    cursor: text !important;
 }
 
-/* 2. Hover 상태 (사진이나 버튼 위에 올라갔을 때) */
-#custom-cursor.hover {
-    width: 45px; height: 45px;
-    background-color: rgba(255, 80, 80, 0.6); /* 반투명한 빨간색으로 커짐 */
-    border: 2px solid #ff5050;
-}
-
-/* 3. Active 상태 (마우스를 꾹 누르고 있을 때) */
-#custom-cursor.active {
-    width: 12px; height: 12px;
-    background-color: #000; /* 작고 단단해짐 */
-}
+/* 💡 커스텀 커서는 HTML 원(div)이 아니라, 메인 p5 캔버스와는 완전히 분리된 전용 오버레이 캔버스
+   (js/CursorOverlay.js가 생성, position:fixed + 최상단 z-index + pointer-events:none)에 매 프레임
+   직접 그린다. 메인 캔버스는 z-index가 낮아 모달/버튼 같은 DOM UI 아래 깔리지만, 이 오버레이는
+   항상 그 위에 그려지면서도 클릭은 그대로 아래 요소에 전달되므로(pointer-events:none), 모달/버튼
+   위에서도 커스텀 커서가 계속 보인다. js/CustomCursor.js는 elementFromPoint로 지금 마우스 아래
+   요소가 입력창인지만 매 프레임 확인해서, 입력창일 때만 그리기를 건너뛴다(그 외엔 항상 그림). */
 
 /* ================= 화이트 헤이즈 & 엣지 그라디언트 ================= */
 #haze-overlay {
@@ -217,4 +231,437 @@ body, button, a, img, canvas {
     background: radial-gradient(circle, rgba(255,255,255,0) 35%, rgba(255,255,255,0.85) 100%);
     opacity: 0;
     transition: opacity 0.05s linear;
+}
+
+.music-player-wrapper {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 200px;  
+    height: 112px; 
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.music-player-wrapper {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 220px;  /* 평소 크기 */
+    height: 123px; /* 16:9 비율 */
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    z-index: 1000;
+    opacity: 0.75;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); /* 부드럽게 커지는 애니메이션 */
+    background: #000;
+}
+
+.music-player-wrapper:hover {
+    opacity: 1.0;
+    width: 320px;  /* 💡 마우스를 올리면 커져서 버튼 누르기가 편해집니다! */
+    height: 180px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.music-player-wrapper iframe {
+    width: 100%;
+    height: 100%;
+}
+
+#bottom-right-controls {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 💡 햄버거 메뉴는 모바일 전용(body.is-mobile-layout — sketch.js가 body 클래스로 실어주는
+   플래그, MOBILE_LAYOUT_BREAKPOINT=768px와 동일 기준). PC는 예전 UI 그대로: 모드 전환 토글은
+   우상단에 고정(mode-toggle-btn이 패널 안에 있어도 position:fixed로 흐름에서 빠져나와 그 자리에
+   그려짐), 나머지 4버튼은 우하단에 항상 펼쳐진 채로 보이고, 햄버거 버튼 자체는 숨긴다. */
+#hamburger-menu-panel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#hamburger-menu-btn {
+    display: none;
+}
+
+body:not(.is-mobile-layout) #mode-toggle-btn {
+    position: fixed;
+    top: 30px;
+    right: 78px; /* 💡 다크모드 버튼(32px) + 간격(16px) + 우측 여백(30px) — 예전 #top-right-controls의 gap:16px 레이아웃과 동일한 위치 */
+    z-index: 10000;
+}
+
+/* 💡 모바일: 패널은 평소 오른쪽(햄버거 버튼 뒤)으로 접혀 숨어있다가(transform: translateX(100%)는
+   자기 자신의 폭만큼 오른쪽으로 밀어내 햄버거 버튼 자리에 겹쳐 숨긴다), .open이 붙으면 왼쪽으로
+   커튼처럼 펼쳐진다. opacity/pointer-events도 같이 꺼서 숨어있는 동안은 클릭도 안 먹는다. */
+body.is-mobile-layout #hamburger-menu-panel {
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.35s ease, opacity 0.25s ease;
+}
+
+body.is-mobile-layout #hamburger-menu-panel.open {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+body.is-mobile-layout #hamburger-menu-btn {
+    display: flex;
+    flex-shrink: 0; /* 💡 패널이 펼쳐지며 폭이 늘어나도 햄버거 버튼 자체는 항상 같은 크기 유지 */
+}
+
+/* 💡 열려있을 때 햄버거 아이콘(☰)을 X로 바꿔서 "다시 누르면 닫힌다"는 걸 알려준다 —
+   위/아래 줄은 가운데로 모으며 45도씩 반대로 돌리고, 가운데 줄은 투명하게. */
+#hamburger-menu-btn .icon-hamburger-line1,
+#hamburger-menu-btn .icon-hamburger-line2,
+#hamburger-menu-btn .icon-hamburger-line3 {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+}
+#hamburger-menu-btn.active .icon-hamburger-line1 {
+    transform: translateY(5px) rotate(45deg);
+}
+#hamburger-menu-btn.active .icon-hamburger-line2 {
+    opacity: 0;
+}
+#hamburger-menu-btn.active .icon-hamburger-line3 {
+    transform: translateY(-5px) rotate(-45deg);
+}
+
+.icon-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 💡 sound-btn과 동일한 이유로 단색 채움 — 정사각형이라 반지름을 꽉 채우면 원(반원×2)이 된다. */
+    background: #fff;
+    border: 1px solid #000;
+    border-radius: 999px;
+    color: #000;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.icon-btn:hover,
+.icon-btn.active {
+    background: #000;
+    color: #fff;
+}
+
+.icon-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+/* 🌐 한/영 전환 버튼 — 아이콘 대신 글자(EN/KO)를 넣는 .icon-btn 변형. */
+.lang-btn {
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+/* 💡 자동재생 버튼: 평소엔 재생(▶) 아이콘, .active(재생 중)일 땐 일시정지(⏸) 아이콘으로 전환 */
+#autoplay-btn .icon-pause {
+    display: none;
+}
+#autoplay-btn.active .icon-play {
+    display: none;
+}
+#autoplay-btn.active .icon-pause {
+    display: block;
+}
+
+/* 💡 사운드 버튼: 평소(꺼짐)엔 음소거(스피커+X) 아이콘, .active(켜짐)일 땐 소리가 나오는
+   (스피커+음파) 아이콘으로 전환 — 기존 "SOUND ON/OFF" 텍스트 버튼을 다른 두 버튼과 같은
+   픽토그램 스타일로 통일했다. */
+#sound-toggle-btn .icon-sound-on {
+    display: none;
+}
+#sound-toggle-btn.active .icon-sound-off {
+    display: none;
+}
+#sound-toggle-btn.active .icon-sound-on {
+    display: block;
+}
+
+/* 💡 다크 모드에서는 테두리/아이콘(stroke는 currentColor를 따르므로 color만 바꾸면 같이 바뀜)/글자색을 밝게,
+   채움색은 검정으로 — 뒤에 지나가는 밝은 내용과 겹쳐 보이지 않도록 한다. */
+body.dark-mode .icon-btn {
+    background: #000;
+    border-color: #f0f0f0;
+    color: #f0f0f0;
+}
+
+body.dark-mode .icon-btn:hover,
+body.dark-mode .icon-btn.active {
+    background: #f0f0f0;
+    color: #121212;
+}
+
+/* ================= 촬영 모드: 16:9 크롭 박스(좌우 드래그) ================= */
+#camera-crop-guide {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    display: none;
+    pointer-events: none; /* 배경 자체는 클릭이 안 되지만, 박스/버튼은 개별적으로 pointer-events:auto */
+}
+
+#camera-crop-guide.active {
+    display: block;
+}
+
+#camera-exit-btn {
+    position: fixed;
+    top: 76px; /* #mode-toggle-btn(top:30px)과 겹치지 않도록 그 아래에 배치 */
+    right: 30px;
+    z-index: 10001; /* 촬영 모드 크롭 박스보다 항상 위, 모바일에서 탭이 씹히지 않도록 */
+    width: 44px; /* 💡 모바일 터치 오탭 방지: 34px는 너무 작아서 34px→44px(권장 최소 터치 영역)로 확대 */
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation; /* 더블탭 확대/지연 없이 즉시 탭으로 인식 */
+    transition: all 0.2s ease;
+}
+
+#camera-exit-btn:hover {
+    background: #fff;
+    color: #000;
+}
+
+.crop-guide-box {
+    position: fixed; /* width/height/left/top은 CameraCapture.js가 계산해서 지정 */
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.82);
+    outline: 1px solid rgba(255, 255, 255, 0.85);
+    pointer-events: auto;
+    cursor: grab;
+}
+
+.crop-guide-box:active {
+    cursor: grabbing;
+}
+
+#camera-bottom-controls {
+    position: fixed;
+    bottom: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    pointer-events: none; /* 자식 버튼들이 각자 pointer-events:auto를 갖는다 */
+}
+
+#camera-ratio-toggle {
+    display: flex;
+    gap: 8px;
+}
+
+.ratio-toggle-option {
+    pointer-events: auto;
+    touch-action: manipulation;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+}
+
+.ratio-toggle-option:hover {
+    color: #fff;
+    border-color: #fff;
+}
+
+.ratio-toggle-option.active {
+    background: #fff;
+    color: #2c3036;
+    border-color: #fff;
+}
+
+#camera-capture-btn {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #fff;
+    border: 4px solid #2c3036;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+    transition: transform 0.15s ease;
+}
+
+#camera-capture-btn:hover {
+    transform: scale(1.06);
+}
+
+#camera-capture-btn:active {
+    transform: scale(0.94);
+}
+
+/* ================= 촬영 결과 팝업 ================= */
+.camera-result-card {
+    max-width: 420px;
+    /* 💡 9:16(세로) 사진은 가로 폭 100% 기준으로 키우면 카드가 화면 높이보다 훨씬 커져서
+       공유/다운로드 버튼이 화면 밖으로 밀려나 눌리지 않았다. 카드 자체 높이를 뷰포트 안으로 제한하고,
+       그래도 넘치면(아주 작은 화면 등) 카드 안에서 스크롤되도록 한다. */
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.camera-result-img {
+    display: block;
+    max-width: 100%;
+    max-height: 55vh; /* 세로로 긴 사진이어도 이 높이 안에서만 커지도록 제한 */
+    width: auto;
+    height: auto;
+    margin: 0 auto 16px;
+    border-radius: 8px;
+    border: 1px solid #000;
+}
+
+.camera-share-secondary {
+    margin-top: 10px;
+    background-color: #ffffff;
+    color: #2c3036;
+}
+
+.camera-share-secondary:hover {
+    background-color: #f0f0f0;
+}
+
+/* ================= 우상단 컨트롤 묶음(갤러리/메인 전환 + 다크모드 토글) =================
+   💡 두 버튼을 각자 position:fixed로 따로(top 픽셀값만 맞춰서) 배치하면, 서로 다른 실제
+   높이(텍스트 줄 vs 원형 버튼) 때문에 세로 중앙이 픽셀 단위로 어긋나기 쉽다 — 공통 flex
+   컨테이너 하나로 묶어서 align-items:center로 항상 정확히 세로 중앙 정렬되게 한다. */
+#top-right-controls {
+    position: fixed !important;
+    top: 30px !important;
+    right: 30px !important; /* 우상단 고정 */
+    z-index: 10000 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+}
+
+/* ================= 모드 전환 토글 (한/영 전환 버튼 스타일) ================= */
+#mode-toggle-btn {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    user-select: none !important;
+}
+
+.mode-toggle-option {
+    color: #b3b6bb !important;
+    font-weight: 500 !important;
+    /* 💡 cursor는 일부러 지정하지 않는다 — 여기 있던 cursor:pointer!important가 클래스 선택자라
+       상세도(specificity)가 더 높아서, 전체 선택자로 커스텀 커서를 강제하는 * {cursor:none!important}
+       (커스텀 커서 섹션 참고)를 이겨버려 이 버튼 위에서만 진짜 커서가 보이는 버그가 있었다. */
+    transition: color 0.2s ease !important;
+}
+
+.mode-toggle-option:hover {
+    color: #6b7076 !important;
+}
+
+.mode-toggle-option.active {
+    color: #2c3036 !important;
+    font-weight: 800 !important;
+    /* 💡 다크 모드에서 반전됐을 때 색상 대비만으로는 현재 모드가 헷갈릴 수 있어, 밑줄로도 표시 */
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
+}
+
+.mode-toggle-divider {
+    color: #d0d2d6 !important;
+    font-weight: 400 !important;
+}
+
+/* 💡 위 기본값은 라이트 모드 기준(선택된 탭 = 검은색+밑줄)이라, 다크 모드에서는 별도 재정의가
+   없으면 선택된 탭이 검은 배경 위에 거의 안 보이는 색(#2c3036)으로 남는 문제가 있었다.
+   다크 모드에서는 선택된 탭을 흰색+밑줄로 반전한다. */
+body.dark-mode .mode-toggle-option {
+    color: #6b7076 !important;
+}
+
+body.dark-mode .mode-toggle-option:hover {
+    color: #b3b6bb !important;
+}
+
+body.dark-mode .mode-toggle-option.active {
+    color: #ffffff !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
+}
+
+body.dark-mode .mode-toggle-divider {
+    color: #45494f !important;
+}
+
+/* ================= 다크 모드 토글 ================= */
+#dark-mode-toggle-btn {
+    /* 💡 #top-right-controls(flex, align-items:center)의 자식이 되면서 위치는 그 컨테이너가
+       책임진다 — 여기서는 크기만 지정. 갤러리/메인 텍스트와 나란히 있을 때 너무 커 보여서
+       40px에서 살짝 줄였다(터치 영역은 여전히 32px로 표준 최소 권장치에 크게 못 미치지
+       않는 선). */
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #000000;
+    border: 2px solid #000000;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: all 0.2s ease;
+}
+
+#dark-mode-toggle-btn.active {
+    background-color: #ffffff;
+    border-color: #2c3036;
+}
+
+/* 다크 모드 진입 시 페이지 배경 전환 */
+body.dark-mode {
+    background-color: #000000;
+}
+
+body.dark-mode #main-title {
+    color: #f0f0f0 !important;
 }

@@ -1,0 +1,3 @@
+# 라이선스상 웹 배포(@font-face)가 불가능한 로컬 전용 폰트 — generate_typing_frames.py가
+# 이 폴더의 폰트로 image/에 PNG 프레임을 미리 구워낸 뒤, 이 폰트 자체는 절대 배포하지 않는다.
+scripts/local_fonts/

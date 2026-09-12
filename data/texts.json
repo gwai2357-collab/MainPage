@@ -1,0 +1,27 @@
+[
+  {
+    "postId": "B-4",
+    "workNumber": "B-4",
+    "category": "story",
+    "order": 4,
+    "type": "text",
+    "caption": "이것은 예시 텍스트입니...",
+    "detailCaption": "이것은 예시 텍스트입니다. 호버하면 조금 더 많은 내용을 볼 수 있어요. 실제로는 이 자리에 이야기의 도입부나 요약이 들어갑니다.",
+    "link": "https://example.com/story/1",
+    "tags": [
+      "#일상",
+      "#기록"
+    ]
+  },
+  {
+    "postId": "C-4",
+    "workNumber": "C-4",
+    "category": "diary",
+    "order": 4,
+    "type": "text",
+    "caption": "오늘은 유난히 하늘이 맑았다.",
+    "detailCaption": "오늘은 유난히 하늘이 맑았다. 작은 것에도 감사한 하루였다.",
+    "link": null,
+    "tags": []
+  }
+]

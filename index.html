@@ -2,37 +2,33 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ㅈㅏㄱㅡㄱㄱㅗㅏㅂㅏㄴㅇㅡㅇ</title>
+    <link rel="stylesheet" href="font/pretendardvariable.css">
     <link rel="stylesheet" href="css/style.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
 </head>
-<body>
+<body class="dark-mode">
 
     <!-- 🌫️ 공간감과 안개 효과를 위한 화이트 헤이즈 오버레이 -->
     <div id="haze-overlay"></div>
 
-    <!-- 기존 내용들... -->
-    <div id="custom-cursor"></div>
+    <!-- 타이틀 및 캔버스 -->
     <h1 id="main-title">ㅈㅏㄱㅡㄱㄱㅗㅏㅂㅏㄴㅇㅡㅇ</h1>
     <div id="canvas-container"></div>
-    <!-- 이하 생략 -->
 
-    <!-- 커스텀 커서 (나중에 디자인 교체) -->
-    <div id="custom-cursor"></div>
-
-    <h1 id="main-title">ㅈㅏㄱㅡㄱㄱㅗㅏㅂㅏㄴㅇㅡㅇ</h1>
-    <!-- ... (이하 기존 코드 동일) ... -->
-
-    <h1 id="main-title">ㅈㅏㄱㅡㄱㄱㅗㅏㅂㅏㄴㅇㅡㅇ</h1>
-    <div id="canvas-container"></div>
+    <!-- 💡 다크모드 토글 전용(갤러리/메인 전환은 우하단 햄버거 메뉴로 이동함) -->
+    <div id="top-right-controls">
+        <!-- 🌙 다크 모드 토글 -->
+        <button id="dark-mode-toggle-btn" class="active" aria-label="다크 모드 전환" data-i18n-title-en="Toggle dark mode"></button>
+    </div>
 
     <!-- 1. 집 캐릭터 팝업 모달창 -->
     <div id="speech-popup" class="hidden">
         <div class="popup-content">
             <button id="popup-close-btn">&times;</button>
-            <img class="popup-img" src="image/newheon_qrCode.png" alt="popup image">
-            <p class="popup-text">테스트입니다 -자극과반응</p>
+            <img class="popup-img" src="contents/system/system-contents/newheon_qrCode.png" alt="popup image">
+            <p class="popup-text" data-i18n-en="This is a test -Jageuk-gwa-Banung">테스트입니다 -자극과반응</p>
         </div>
     </div>
 
@@ -40,10 +36,21 @@
     <div id="guestbookPopup" class="guestbook-overlay" style="display: none;">
       <div class="pebble-guestbook">
         <button onclick="closeGuestbookPopup()" class="guestbook-close-btn">✕</button>
-        <h3 class="guestbook-title">조약돌에 방명록 남기기</h3>
-        <input type="text" id="nicknameInput" class="guestbook-input" placeholder="닉네임" />
-        <textarea id="commentInput" class="guestbook-textarea" placeholder="어떤 이야기를 남기고 싶으신가요?" rows="3"></textarea>
-        <button onclick="submitComment()" class="guestbook-submit-btn">등록하기</button>
+        <h3 class="guestbook-title" data-i18n-en="Leave a note for the pebble">조약돌에 방명록 남기기</h3>
+        <input type="text" id="nicknameInput" class="guestbook-input" placeholder="닉네임" data-i18n-placeholder-en="Nickname" />
+        <textarea id="commentInput" class="guestbook-textarea" placeholder="어떤 이야기를 남기고 싶으신가요?" data-i18n-placeholder-en="What story would you like to leave?" rows="3"></textarea>
+        <button onclick="submitComment()" class="guestbook-submit-btn" data-i18n-en="Submit">등록하기</button>
+      </div>
+    </div>
+
+    <!-- 2-2. 편지 캐릭터 Make.com 연동 피드백 모달창 -->
+    <div id="feedbackPopup" class="guestbook-overlay" style="display: none;">
+      <div class="pebble-guestbook">
+        <button onclick="closeFeedbackPopup()" class="guestbook-close-btn">✕</button>
+        <h3 class="guestbook-title" data-i18n-en="Leave feedback by letter">편지로 피드백 남기기</h3>
+        <input type="text" id="feedbackNicknameInput" class="guestbook-input" placeholder="닉네임 (선택)" data-i18n-placeholder-en="Nickname (optional)" />
+        <textarea id="feedbackCommentInput" class="guestbook-textarea" placeholder="사이트에 대한 의견이나 제안을 남겨주세요" data-i18n-placeholder-en="Leave your thoughts or suggestions about the site" rows="3"></textarea>
+        <button onclick="submitFeedback()" class="guestbook-submit-btn" data-i18n-en="Send">보내기</button>
       </div>
     </div>
 
@@ -53,20 +60,105 @@
             <button onclick="closeImageModal()" class="image-modal-close-btn">&times;</button>
             <img id="detail-modal-img" src="" alt="상세 이미지">
             <div class="image-modal-caption" id="detail-modal-caption">캡션 내용</div>
-            <!-- more 버튼 (현재는 빈 링크 #) -->
-            <a href="#" id="detail-modal-more-btn" class="image-modal-more-btn" target="_blank">more</a>
+            <a href="wip.html" id="detail-modal-more-btn" class="image-modal-more-btn">more</a>
         </div>
     </div>
 
-
+   
     <!-- 스크립트 로드 (순서 중요) -->
-    <script src="js/main.js"></script>
+   <script src="js/main.js"></script>
+    <script src="js/CameraCapture.js"></script>
     <script src="js/HouseChar.js"></script>
     <script src="js/PebbleChar.js"></script>
+    <script src="js/BoxChar.js"></script>
+    <script src="js/LetterChar.js"></script>
+    <script src="js/PencilChar.js"></script>
+    <script src="js/DraggableDoodle.js"></script>
+    <script src="js/BusinessCardChar.js"></script>
+    <script src="js/MemoWidget.js"></script>
+    <script src="js/LiquidText.js"></script>
     <script src="js/Flipbook.js"></script>
+    <script src="js/TypingFlipbook.js"></script>
+    <script src="js/hand_cursor_lines.js"></script>
+    <script src="js/CustomCursor.js"></script>
     <script src="js/sketch.js"></script>
-    
+    <script src="js/CursorOverlay.js"></script>
+
+    <!-- 웹사이트 배경음악 오디오 태그 -->
+    <audio id="bgm" src="./audio/bgm.mp3" loop preload="auto"></audio>
+
+    <!-- 우측 하단 컨트롤: 햄버거 버튼을 누르면 왼쪽으로 다섯 버튼(모드 전환/언어/카메라/자동재생/사운드)이
+         커튼처럼 펼쳐진다. 다시 누르면 접히며 사라짐(main.js 토글 핸들러 참고). -->
+    <div id="bottom-right-controls">
+        <div id="hamburger-menu-panel">
+            <!-- 모드 전환 토글 (한/영 전환 버튼 스타일: 둘 다 표시하고 현재 모드만 진하게) — 우상단에서 이동됨 -->
+            <div id="mode-toggle-btn">
+                <span id="mode-toggle-gallery" class="mode-toggle-option" data-i18n-en="Gallery">갤러리</span>
+                <span class="mode-toggle-divider">/</span>
+                <span id="mode-toggle-main" class="mode-toggle-option active" data-i18n-en="Main">메인</span>
+            </div>
+            <!-- 🌐 한/영 전환 — 버튼에는 항상 "지금 눌러서 바뀔 언어"를 표시(처음엔 EN → 누르면 영문 버전 + 버튼은 KO로) -->
+            <button id="lang-toggle-btn" class="icon-btn lang-btn" type="button" title="언어 전환" aria-label="언어 전환" data-i18n-title-en="Switch language">EN</button>
+            <button id="camera-share-btn" class="icon-btn" type="button" title="사진 찍어 공유하기" aria-label="사진 찍어 공유하기" data-i18n-title-en="Take &amp; share a photo">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" stroke-linejoin="round"/>
+                    <circle cx="12" cy="13" r="3.2"/>
+                </svg>
+            </button>
+            <button id="autoplay-btn" class="icon-btn" type="button" title="자동 재생" aria-label="자동 재생">
+                <svg class="icon-play" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 5 L19 12 L7 19 Z" stroke-linejoin="round"/>
+                </svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 5v14M16 5v14" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <button id="sound-toggle-btn" class="icon-btn" type="button" title="사운드" aria-label="사운드 켜기/끄기" data-i18n-title-en="Sound on/off">
+                <svg class="icon-sound-off" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke-linejoin="round"/>
+                    <line x1="23" y1="9" x2="17" y2="15" stroke-linecap="round"/>
+                    <line x1="17" y1="9" x2="23" y2="15" stroke-linecap="round"/>
+                </svg>
+                <svg class="icon-sound-on" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke-linejoin="round"/>
+                    <path d="M15.5 8.5a5 5 0 0 1 0 7" stroke-linecap="round"/>
+                    <path d="M19 5.5a9.5 9.5 0 0 1 0 13" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+        <button id="hamburger-menu-btn" class="icon-btn" type="button" title="메뉴" aria-label="메뉴" data-i18n-title-en="Menu">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <line class="icon-hamburger-line1" x1="4" y1="7" x2="20" y2="7" stroke-linecap="round"/>
+                <line class="icon-hamburger-line2" x1="4" y1="12" x2="20" y2="12" stroke-linecap="round"/>
+                <line class="icon-hamburger-line3" x1="4" y1="17" x2="20" y2="17" stroke-linecap="round"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- 촬영 모드: 16:9 크롭 박스(좌우로만 드래그) + 촬영/취소 버튼 -->
+    <div id="camera-crop-guide">
+        <button id="camera-exit-btn" type="button" title="촬영 모드 나가기" aria-label="촬영 모드 나가기" data-i18n-title-en="Exit capture mode">&times;</button>
+        <div id="camera-crop-box" class="crop-guide-box"></div>
+        <div id="camera-bottom-controls">
+            <div id="camera-ratio-toggle">
+                <button type="button" id="ratio-btn-9-16" class="ratio-toggle-option active" data-ratio-w="9" data-ratio-h="16">9:16</button>
+                <button type="button" id="ratio-btn-16-9" class="ratio-toggle-option" data-ratio-w="16" data-ratio-h="9">16:9</button>
+            </div>
+            <button id="camera-capture-btn" type="button" title="촬영하기" aria-label="촬영하기" data-i18n-title-en="Capture"></button>
+        </div>
+    </div>
+
+    <!-- 촬영 결과 팝업: 다운로드 / 인스타 스토리 공유 -->
+    <div id="cameraResultPopup" class="guestbook-overlay" style="display: none;">
+        <div class="pebble-guestbook camera-result-card">
+            <button id="cameraResultCloseBtn" class="guestbook-close-btn">✕</button>
+            <h3 class="guestbook-title" data-i18n-en="Captured photo">촬영한 사진</h3>
+            <img id="cameraResultImg" class="camera-result-img" alt="촬영된 사진 미리보기">
+            <button id="cameraDownloadBtn" class="guestbook-submit-btn" data-i18n-en="Download">다운로드</button>
+            <button id="cameraShareBtn" class="guestbook-submit-btn camera-share-secondary" data-i18n-en="Post to Instagram Story">인스타 스토리에 올리기</button>
+        </div>
+    </div>
+
 </body>
 </html>
 
-    
