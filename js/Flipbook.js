@@ -8,6 +8,16 @@ const FLIPBOOK_MAX_HEIGHT_RATIO = 0.8;
 // 💡 세로만 제한하면 가로로 넓은(와이드) 프레임은 세로가 상한 안에 들어와도 가로 폭이 화면을
 // 넘어설 수 있다(모바일 실기기에서 확인) — 가로도 동일한 방식으로 상한을 둔다.
 const FLIPBOOK_MAX_WIDTH_RATIO = 0.85;
+// 💡 프레임을 "센터 인덱스 바로 옆(±1)"만 미리 불러두면, 사용자가 그보다 빠르게 스크러빙할 때
+// 아직 도착 안 한 프레임 자리가 순간 검게 비어 보이는 깜빡임이 있었다(요청으로 확인) — 앞뒤로
+// 더 넉넉하게 미리 요청해서 그 여유를 늘린다. 첫 로드 시점(_ensureFramesLoaded(0), 이 파라미터
+// 없이 기본값을 쓰는 호출)에도 그대로 적용돼, 청크가 생성되는 순간 프레임 0 하나만이 아니라
+// 처음 몇 장을 한꺼번에 미리 받아두는 효과도 같이 얻는다.
+const FLIPBOOK_PRELOAD_RADIUS = 3;
+// 💡 PC 감도(요청 반영, 모바일 updateByScrollY와 동일한 방식) — 1보다 크면 프레임이 넘어가는 데
+// 필요한 실제 마우스 이동 거리가 그만큼 늘어난다(=덜 민감해짐). 기준 구간(item 자신의 폭) 자체를
+// 이 배율만큼 넓혀서 구현 — 화면 폭을 벗어난 마우스 위치는 constrain()이 양 끝 프레임으로 눌러준다.
+const FLIPBOOK_SCRUB_SENSITIVITY = 1.8;
 
 class Flipbook {
     constructor(x, y, scale = 1.0) {
@@ -17,8 +27,9 @@ class Flipbook {
         this.frames = [];
         this.currentFrame = 0;
         // 💡 지연 로딩용 — 실제 경로 목록(frames와 인덱스가 대응)과, 이미 요청(로드 시작)한
-        // 인덱스 표시. sketch.js의 generateChunk()가 채워준다. frames[0]만 즉시 로드하고
-        // 나머지는 실제로 그 프레임 근처를 스크러빙할 때만 _ensureFramesLoaded()로 요청한다.
+        // 인덱스 표시. sketch.js의 generateChunk()가 채워준다. 청크가 생성되는 즉시 처음 몇 장
+        // (FLIPBOOK_PRELOAD_RADIUS만큼)을 미리 요청해두고, 나머지는 실제로 그 프레임 근처를
+        // 스크러빙할 때 그때그때 _ensureFramesLoaded()로 요청한다.
         this.framePaths = [];
         this._framesRequested = [];
 
@@ -34,7 +45,7 @@ class Flipbook {
     // loadImageCached() 자체도 pendingImageLoads로 중복 로드를 막지만, 매 프레임 호출되는
     // update()/updateByScrollY()에서 매번 다시 부르면 콜백 배열만 불필요하게 계속 쌓이므로
     // 인스턴스 쪽에서도 한 번 요청한 인덱스는 다시 요청하지 않도록 막아둔다.
-    _ensureFramesLoaded(centerIndex, radius = 1) {
+    _ensureFramesLoaded(centerIndex, radius = FLIPBOOK_PRELOAD_RADIUS) {
         if (!this.framePaths || this.framePaths.length === 0) return;
         for (let idx = centerIndex - radius; idx <= centerIndex + radius; idx++) {
             if (idx < 0 || idx >= this.framePaths.length) continue;
@@ -67,13 +78,34 @@ class Flipbook {
     update(mx, drawX) {
         if (this.frames.length > 0 && this.frames[0]) {
             let img = this.frames[0];
-            let currentWidth = this._getDisplaySize(img).w;
+            let currentWidth = this._getDisplaySize(img).w * FLIPBOOK_SCRUB_SENSITIVITY;
 
             let startX = drawX - currentWidth / 2;
             let endX = drawX + currentWidth / 2;
 
             let constrainedMx = constrain(mx, startX, endX);
             let index = floor(map(constrainedMx, startX, endX, 0, this.frames.length));
+
+            this.currentFrame = constrain(index, 0, this.frames.length - 1);
+            this._ensureFramesLoaded(this.currentFrame);
+        }
+    }
+
+    // 💡 포커스(확대) 중 전용 넘김 — 평소처럼 "항목의 좌우 끝"에 프레임을 매핑하면, 포커스를 여는
+    // 순간 커서가 이미 항목 한가운데에 있어서 첫 프레임이 아니라 중간 프레임부터 보이게 된다.
+    // 그래서 포커스를 연 시점의 커서 X(anchorX)를 첫 프레임(0)의 기준점으로 삼고, 거기서 오른쪽으로
+    // 갈수록 다음 프레임으로 넘어가게 한다(왼쪽으로 가면 다시 첫 프레임으로 돌아온다).
+    // travel(전 프레임을 다 훑는 데 필요한 이동 거리)은 평소 감도와 같게 두되, 화면 오른쪽 끝까지의
+    // 남은 거리보다 길면 그만큼 좁혀서 — 오른쪽 가장자리에서 열어도 끝 프레임까지 닿을 수 있게 한다.
+    updateFromAnchor(mx, anchorX) {
+        if (this.frames.length > 0 && this.frames[0]) {
+            let img = this.frames[0];
+            let ideal = this._getDisplaySize(img).w * FLIPBOOK_SCRUB_SENSITIVITY;
+            let room = (typeof width === "number") ? Math.max(width - 20 - anchorX, 0) : ideal;
+            let travel = Math.max(Math.min(ideal, room), 120);
+
+            let constrainedMx = constrain(mx, anchorX, anchorX + travel);
+            let index = floor(map(constrainedMx, anchorX, anchorX + travel, 0, this.frames.length));
 
             this.currentFrame = constrain(index, 0, this.frames.length - 1);
             this._ensureFramesLoaded(this.currentFrame);
@@ -107,7 +139,10 @@ class Flipbook {
 
     // drawY를 생략하면(데스크탑) 기존처럼 고정된 this.y를 그대로 쓴다.
     // captionText: 일반 이미지(boxes)와 동일하게 우하단에 캡션을 표시하기 위한 값(없으면 생략).
-    getRenderItems(drawX, drawY = this.y, captionText = "") {
+    // magnify: 포커스 중 길게-누름 돋보기 상태({level, u, v}) — level이 1보다 크면 그 지점(u,v를
+    // 0~1 비율로 받음)을 중심으로 원본의 일부만 잘라서 같은 자리에 채워 그린다(일반 사진의
+    // photoMagnify와 동일한 방식). 없으면 기존처럼 프레임 전체를 그린다.
+    getRenderItems(drawX, drawY = this.y, captionText = "", magnify = null) {
         return [{
             y: drawY,
             render: () => {
@@ -116,7 +151,16 @@ class Flipbook {
                     let { w, h } = this._getDisplaySize(img);
                     push();
                     imageMode(CENTER);
-                    image(img, drawX, drawY, w, h);
+                    if (magnify && magnify.level > 1.001) {
+                        let lvl = magnify.level;
+                        let sw = img.width / lvl;
+                        let sh = img.height / lvl;
+                        let sx = constrain(magnify.u * img.width - sw / 2, 0, img.width - sw);
+                        let sy = constrain(magnify.v * img.height - sh / 2, 0, img.height - sh);
+                        image(img, drawX, drawY, w, h, sx, sy, sw, sh);
+                    } else {
+                        image(img, drawX, drawY, w, h);
+                    }
                     if (captionText && captionText.trim() !== "") {
                         fill(window.isDarkMode ? 235 : 51); noStroke(); textSize(13); textAlign(RIGHT, TOP);
                         text(captionText, drawX + w / 2, drawY + h / 2 + 8);

@@ -1,3 +1,7 @@
 # 라이선스상 웹 배포(@font-face)가 불가능한 로컬 전용 폰트 — generate_typing_frames.py가
 # 이 폴더의 폰트로 image/에 PNG 프레임을 미리 구워낸 뒤, 이 폰트 자체는 절대 배포하지 않는다.
 scripts/local_fonts/
+
+# 파이썬 스크립트 실행 시 생기는 바이트코드 캐시 — 빌드 산출물이라 배포 불필요.
+__pycache__/
+*.pyc

@@ -147,10 +147,10 @@
     "category": "project",
     "order": 2,
     "type": "image",
-    "srcPath": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_003_image_axon_scale1.5.jpg",
+    "srcPath": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_003_image_axon.jpg",
     "srcPathDark": null,
     "showInMain": true,
-    "mainDisplayScale": 3.0,
+    "mainDisplayScale": 1.0,
     "caption": {
       "ko": "",
       "en": ""
@@ -161,8 +161,7 @@
     },
     "link": null,
     "tags": [],
-    "srcPathGalleryThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_003_image_axon_scale1.5_thumb_gallery.jpg",
-    "srcPathThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_003_image_axon_scale1.5_thumb.jpg"
+    "srcPathThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_003_image_axon_thumb.jpg"
   },
   {
     "postId": "A-2",
@@ -2188,5 +2187,974 @@
     "link": null,
     "tags": [],
     "srcPathThumb": "contents/C-diary/1/C-1_026_image_temp_thumb.png"
+  },
+  {
+    "postId": "A-2",
+    "workNumber": "A-2_010",
+    "category": "project",
+    "order": 2,
+    "type": "drawing",
+    "srcPath": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_010_drawing_section_scale2.0.png",
+    "srcPathDark": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_010_drawing_section_scale2.0_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 2.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_010_drawing_section_scale2.0_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_010_drawing_section_scale2.0_dark_thumb.png",
+    "srcPathMobileThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_010_drawing_section_scale2.0_thumb_mobile.png",
+    "srcPathDarkMobileThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_010_drawing_section_scale2.0_dark_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_010_drawing_section_scale2.0_thumb_gallery.png",
+    "srcPathDarkGalleryThumb": "contents/A-project/2-BuildingBuildingWhatDoYouWantToBe/A-2_010_drawing_section_scale2.0_dark_thumb_gallery.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_007",
+    "category": "project",
+    "order": 3,
+    "type": "drawing",
+    "srcPath": "contents/A-project/3-Geist/A-3_007_drawing_detail_scale2.0.png",
+    "srcPathDark": "contents/A-project/3-Geist/A-3_007_drawing_detail_scale2.0_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 2.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_007_drawing_detail_scale2.0_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/3-Geist/A-3_007_drawing_detail_scale2.0_dark_thumb.png",
+    "srcPathMobileThumb": "contents/A-project/3-Geist/A-3_007_drawing_detail_scale2.0_thumb_mobile.png",
+    "srcPathDarkMobileThumb": "contents/A-project/3-Geist/A-3_007_drawing_detail_scale2.0_dark_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/3-Geist/A-3_007_drawing_detail_scale2.0_thumb_gallery.png",
+    "srcPathDarkGalleryThumb": "contents/A-project/3-Geist/A-3_007_drawing_detail_scale2.0_dark_thumb_gallery.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_010",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_010_image_inside-geist.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_010_image_inside-geist_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_010_image_inside-geist_thumb_focus.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_011",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_011_image_geist-office.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_011_image_geist-office_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_011_image_geist-office_thumb_focus.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_012",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_012_image_inside-office.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_012_image_inside-office_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_012_image_inside-office_thumb_focus.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_013",
+    "category": "project",
+    "order": 3,
+    "type": "drawing",
+    "srcPath": "contents/A-project/3-Geist/A-3_013_drawing_geist-district_scale2.0.png",
+    "srcPathDark": "contents/A-project/3-Geist/A-3_013_drawing_geist-district_scale2.0_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 2.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_013_drawing_geist-district_scale2.0_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/3-Geist/A-3_013_drawing_geist-district_scale2.0_dark_thumb.png",
+    "srcPathMobileThumb": "contents/A-project/3-Geist/A-3_013_drawing_geist-district_scale2.0_thumb_mobile.png",
+    "srcPathDarkMobileThumb": "contents/A-project/3-Geist/A-3_013_drawing_geist-district_scale2.0_dark_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/3-Geist/A-3_013_drawing_geist-district_scale2.0_thumb_gallery.png",
+    "srcPathDarkGalleryThumb": "contents/A-project/3-Geist/A-3_013_drawing_geist-district_scale2.0_dark_thumb_gallery.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_015",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_015_image_space-diagram.png",
+    "srcPathDark": "contents/A-project/3-Geist/A-3_015_image_space-diagram_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_015_image_space-diagram_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/3-Geist/A-3_015_image_space-diagram_dark_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_015_image_space-diagram_thumb_focus.png",
+    "srcPathDarkFocusThumb": "contents/A-project/3-Geist/A-3_015_image_space-diagram_dark_thumb_focus.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_016",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_016_image_casestudy.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_016_image_casestudy_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_016_image_casestudy_thumb_focus.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_017",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_017_image_rough-render-1.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_017_image_rough-render-1_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_017_image_rough-render-1_thumb_focus.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_018",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_018_image_rough-render-2.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_018_image_rough-render-2_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_018_image_rough-render-2_thumb_focus.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_019",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_019_image_rough-render-3.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_019_image_rough-render-3_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_019_image_rough-render-3_thumb_focus.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_020",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_020_image_rough-render-4.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_020_image_rough-render-4_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_020_image_rough-render-4_thumb_focus.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_021",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_021_image_distribution.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_021_image_distribution_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_021_image_distribution_thumb_focus.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_022",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_022_image_program.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_022_image_program_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_022_image_program_thumb_focus.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_024",
+    "category": "project",
+    "order": 3,
+    "type": "drawing",
+    "srcPath": "contents/A-project/3-Geist/A-3_024_drawing_plan2f_scale2.0.png",
+    "srcPathDark": "contents/A-project/3-Geist/A-3_024_drawing_plan2f_scale2.0_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 2.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_024_drawing_plan2f_scale2.0_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/3-Geist/A-3_024_drawing_plan2f_scale2.0_dark_thumb.png",
+    "srcPathMobileThumb": "contents/A-project/3-Geist/A-3_024_drawing_plan2f_scale2.0_thumb_mobile.png",
+    "srcPathDarkMobileThumb": "contents/A-project/3-Geist/A-3_024_drawing_plan2f_scale2.0_dark_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/3-Geist/A-3_024_drawing_plan2f_scale2.0_thumb_gallery.png",
+    "srcPathDarkGalleryThumb": "contents/A-project/3-Geist/A-3_024_drawing_plan2f_scale2.0_dark_thumb_gallery.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_025",
+    "category": "project",
+    "order": 3,
+    "type": "drawing",
+    "srcPath": "contents/A-project/3-Geist/A-3_025_drawing_office2-plan1f_scale2.0.png",
+    "srcPathDark": "contents/A-project/3-Geist/A-3_025_drawing_office2-plan1f_scale2.0_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 2.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_025_drawing_office2-plan1f_scale2.0_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/3-Geist/A-3_025_drawing_office2-plan1f_scale2.0_dark_thumb.png",
+    "srcPathMobileThumb": "contents/A-project/3-Geist/A-3_025_drawing_office2-plan1f_scale2.0_thumb_mobile.png",
+    "srcPathDarkMobileThumb": "contents/A-project/3-Geist/A-3_025_drawing_office2-plan1f_scale2.0_dark_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/3-Geist/A-3_025_drawing_office2-plan1f_scale2.0_thumb_gallery.png",
+    "srcPathDarkGalleryThumb": "contents/A-project/3-Geist/A-3_025_drawing_office2-plan1f_scale2.0_dark_thumb_gallery.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_026",
+    "category": "project",
+    "order": 3,
+    "type": "drawing",
+    "srcPath": "contents/A-project/3-Geist/A-3_026_drawing_office3-plan1f_scale2.0.png",
+    "srcPathDark": "contents/A-project/3-Geist/A-3_026_drawing_office3-plan1f_scale2.0_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 2.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_026_drawing_office3-plan1f_scale2.0_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/3-Geist/A-3_026_drawing_office3-plan1f_scale2.0_dark_thumb.png",
+    "srcPathMobileThumb": "contents/A-project/3-Geist/A-3_026_drawing_office3-plan1f_scale2.0_thumb_mobile.png",
+    "srcPathDarkMobileThumb": "contents/A-project/3-Geist/A-3_026_drawing_office3-plan1f_scale2.0_dark_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/3-Geist/A-3_026_drawing_office3-plan1f_scale2.0_thumb_gallery.png",
+    "srcPathDarkGalleryThumb": "contents/A-project/3-Geist/A-3_026_drawing_office3-plan1f_scale2.0_dark_thumb_gallery.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_027",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_027_image_gh-study1.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_027_image_gh-study1_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_027_image_gh-study1_thumb_focus.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_028",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_028_image_gh-study2.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_028_image_gh-study2_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_028_image_gh-study2_thumb_focus.png"
+  },
+  {
+    "postId": "A-3",
+    "workNumber": "A-3_029",
+    "category": "project",
+    "order": 3,
+    "type": "image",
+    "srcPath": "contents/A-project/3-Geist/A-3_029_image_gh-study3.png",
+    "srcPathDark": "contents/A-project/3-Geist/A-3_029_image_gh-study3_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/3-Geist/A-3_029_image_gh-study3_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/3-Geist/A-3_029_image_gh-study3_dark_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/3-Geist/A-3_029_image_gh-study3_thumb_focus.png",
+    "srcPathDarkFocusThumb": "contents/A-project/3-Geist/A-3_029_image_gh-study3_dark_thumb_focus.png"
+  },
+  {
+    "postId": "A-6",
+    "workNumber": "A-6_007",
+    "category": "project",
+    "order": 6,
+    "type": "drawing",
+    "srcPath": "contents/A-project/6-OverlapOnTheNakWon/A-6_007_drawing_plan2f_scale2.0.png",
+    "srcPathDark": "contents/A-project/6-OverlapOnTheNakWon/A-6_007_drawing_plan2f_scale2.0_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 2.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_007_drawing_plan2f_scale2.0_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_007_drawing_plan2f_scale2.0_dark_thumb.png",
+    "srcPathMobileThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_007_drawing_plan2f_scale2.0_thumb_mobile.png",
+    "srcPathDarkMobileThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_007_drawing_plan2f_scale2.0_dark_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_007_drawing_plan2f_scale2.0_thumb_gallery.png",
+    "srcPathDarkGalleryThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_007_drawing_plan2f_scale2.0_dark_thumb_gallery.png"
+  },
+  {
+    "postId": "A-6",
+    "workNumber": "A-6_008",
+    "category": "project",
+    "order": 6,
+    "type": "drawing",
+    "srcPath": "contents/A-project/6-OverlapOnTheNakWon/A-6_008_drawing_section_scale3.0.png",
+    "srcPathDark": "contents/A-project/6-OverlapOnTheNakWon/A-6_008_drawing_section_scale3.0_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 3.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_008_drawing_section_scale3.0_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_008_drawing_section_scale3.0_dark_thumb.png",
+    "srcPathMobileThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_008_drawing_section_scale3.0_thumb_mobile.png",
+    "srcPathDarkMobileThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_008_drawing_section_scale3.0_dark_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_008_drawing_section_scale3.0_thumb_gallery.png",
+    "srcPathDarkGalleryThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_008_drawing_section_scale3.0_dark_thumb_gallery.png"
+  },
+  {
+    "postId": "A-6",
+    "workNumber": "A-6_009",
+    "category": "project",
+    "order": 6,
+    "type": "drawing",
+    "srcPath": "contents/A-project/6-OverlapOnTheNakWon/A-6_009_drawing_detail-1_scale2.0.png",
+    "srcPathDark": "contents/A-project/6-OverlapOnTheNakWon/A-6_009_drawing_detail-1_scale2.0_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 2.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_009_drawing_detail-1_scale2.0_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_009_drawing_detail-1_scale2.0_dark_thumb.png",
+    "srcPathMobileThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_009_drawing_detail-1_scale2.0_thumb_mobile.png",
+    "srcPathDarkMobileThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_009_drawing_detail-1_scale2.0_dark_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_009_drawing_detail-1_scale2.0_thumb_gallery.png",
+    "srcPathDarkGalleryThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_009_drawing_detail-1_scale2.0_dark_thumb_gallery.png"
+  },
+  {
+    "postId": "A-6",
+    "workNumber": "A-6_010",
+    "category": "project",
+    "order": 6,
+    "type": "drawing",
+    "srcPath": "contents/A-project/6-OverlapOnTheNakWon/A-6_010_drawing_detail-2_scale2.0.png",
+    "srcPathDark": "contents/A-project/6-OverlapOnTheNakWon/A-6_010_drawing_detail-2_scale2.0_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 2.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_010_drawing_detail-2_scale2.0_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_010_drawing_detail-2_scale2.0_dark_thumb.png",
+    "srcPathMobileThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_010_drawing_detail-2_scale2.0_thumb_mobile.png",
+    "srcPathDarkMobileThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_010_drawing_detail-2_scale2.0_dark_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_010_drawing_detail-2_scale2.0_thumb_gallery.png",
+    "srcPathDarkGalleryThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_010_drawing_detail-2_scale2.0_dark_thumb_gallery.png"
+  },
+  {
+    "postId": "A-6",
+    "workNumber": "A-6_011",
+    "category": "project",
+    "order": 6,
+    "type": "drawing",
+    "srcPath": "contents/A-project/6-OverlapOnTheNakWon/A-6_011_drawing_detail-3_scale2.0.png",
+    "srcPathDark": "contents/A-project/6-OverlapOnTheNakWon/A-6_011_drawing_detail-3_scale2.0_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 2.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_011_drawing_detail-3_scale2.0_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_011_drawing_detail-3_scale2.0_dark_thumb.png",
+    "srcPathMobileThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_011_drawing_detail-3_scale2.0_thumb_mobile.png",
+    "srcPathDarkMobileThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_011_drawing_detail-3_scale2.0_dark_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_011_drawing_detail-3_scale2.0_thumb_gallery.png",
+    "srcPathDarkGalleryThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_011_drawing_detail-3_scale2.0_dark_thumb_gallery.png"
+  },
+  {
+    "postId": "A-6",
+    "workNumber": "A-6_014",
+    "category": "project",
+    "order": 6,
+    "type": "image",
+    "srcPath": "contents/A-project/6-OverlapOnTheNakWon/A-6_014_image_rough-render-1.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_014_image_rough-render-1_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_014_image_rough-render-1_thumb_focus.png"
+  },
+  {
+    "postId": "A-6",
+    "workNumber": "A-6_015",
+    "category": "project",
+    "order": 6,
+    "type": "image",
+    "srcPath": "contents/A-project/6-OverlapOnTheNakWon/A-6_015_image_rough-render-2.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_015_image_rough-render-2_thumb.png"
+  },
+  {
+    "postId": "A-6",
+    "workNumber": "A-6_016",
+    "category": "project",
+    "order": 6,
+    "type": "image",
+    "srcPath": "contents/A-project/6-OverlapOnTheNakWon/A-6_016_image_overlap_scale0.7.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 0.7,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_016_image_overlap_scale0.7_thumb.png"
+  },
+  {
+    "postId": "A-6",
+    "workNumber": "A-6_017",
+    "category": "project",
+    "order": 6,
+    "type": "image",
+    "srcPath": "contents/A-project/6-OverlapOnTheNakWon/A-6_017_image_overlap-2.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_017_image_overlap-2_thumb.png"
+  },
+  {
+    "postId": "A-6",
+    "workNumber": "A-6_018",
+    "category": "project",
+    "order": 6,
+    "type": "image",
+    "srcPath": "contents/A-project/6-OverlapOnTheNakWon/A-6_018_image_overlap-obl.png",
+    "srcPathDark": "contents/A-project/6-OverlapOnTheNakWon/A-6_018_image_overlap-obl_dark.png",
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_018_image_overlap-obl_thumb.png",
+    "srcPathDarkThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_018_image_overlap-obl_dark_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_018_image_overlap-obl_thumb_focus.png",
+    "srcPathDarkFocusThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_018_image_overlap-obl_dark_thumb_focus.png"
+  },
+  {
+    "postId": "A-6",
+    "workNumber": "A-6_019",
+    "category": "project",
+    "order": 6,
+    "type": "image",
+    "srcPath": "contents/A-project/6-OverlapOnTheNakWon/A-6_019_image_behind_scale0.7.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 0.7,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_019_image_behind_scale0.7_thumb.png",
+    "srcPathFocusThumb": "contents/A-project/6-OverlapOnTheNakWon/A-6_019_image_behind_scale0.7_thumb_focus.png"
+  },
+  {
+    "postId": "B-1",
+    "workNumber": "B-1_001",
+    "category": "story",
+    "order": 1,
+    "type": "image",
+    "srcPath": "contents/B-story/1-PretendStairs/B-1_001_image_poster.jpg",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/B-story/1-PretendStairs/B-1_001_image_poster_thumb.jpg",
+    "srcPathFocusThumb": "contents/B-story/1-PretendStairs/B-1_001_image_poster_thumb_focus.jpg"
+  },
+  {
+    "postId": "B-5",
+    "workNumber": "B-5_002",
+    "category": "story",
+    "order": 5,
+    "type": "image",
+    "srcPath": "contents/B-story/5-OctapusBackyardHome/B-5_002_image_model-1.jpg",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/B-story/5-OctapusBackyardHome/B-5_002_image_model-1_thumb.jpg",
+    "srcPathFocusThumb": "contents/B-story/5-OctapusBackyardHome/B-5_002_image_model-1_thumb_focus.jpg"
+  },
+  {
+    "postId": "B-5",
+    "workNumber": "B-5_003",
+    "category": "story",
+    "order": 5,
+    "type": "image",
+    "srcPath": "contents/B-story/5-OctapusBackyardHome/B-5_003_image_model-2.jpg",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/B-story/5-OctapusBackyardHome/B-5_003_image_model-2_thumb.jpg",
+    "srcPathFocusThumb": "contents/B-story/5-OctapusBackyardHome/B-5_003_image_model-2_thumb_focus.jpg"
+  },
+  {
+    "postId": "B-5",
+    "workNumber": "B-5_004",
+    "category": "story",
+    "order": 5,
+    "type": "image",
+    "srcPath": "contents/B-story/5-OctapusBackyardHome/B-5_004_image_model-3.jpg",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/B-story/5-OctapusBackyardHome/B-5_004_image_model-3_thumb.jpg",
+    "srcPathFocusThumb": "contents/B-story/5-OctapusBackyardHome/B-5_004_image_model-3_thumb_focus.jpg"
+  },
+  {
+    "postId": "B-5",
+    "workNumber": "B-5_005",
+    "category": "story",
+    "order": 5,
+    "type": "image",
+    "srcPath": "contents/B-story/5-OctapusBackyardHome/B-5_005_image_model-4.jpg",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/B-story/5-OctapusBackyardHome/B-5_005_image_model-4_thumb.jpg",
+    "srcPathFocusThumb": "contents/B-story/5-OctapusBackyardHome/B-5_005_image_model-4_thumb_focus.jpg"
+  },
+  {
+    "postId": "B-5",
+    "workNumber": "B-5_006",
+    "category": "story",
+    "order": 5,
+    "type": "image",
+    "srcPath": "contents/B-story/5-OctapusBackyardHome/B-5_006_image_model-5.jpg",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/B-story/5-OctapusBackyardHome/B-5_006_image_model-5_thumb.jpg",
+    "srcPathFocusThumb": "contents/B-story/5-OctapusBackyardHome/B-5_006_image_model-5_thumb_focus.jpg"
+  },
+  {
+    "postId": "B-5",
+    "workNumber": "B-5_007",
+    "category": "story",
+    "order": 5,
+    "type": "image",
+    "srcPath": "contents/B-story/5-OctapusBackyardHome/B-5_007_image_model-6.JPG",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 1.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/B-story/5-OctapusBackyardHome/B-5_007_image_model-6_thumb.JPG",
+    "srcPathFocusThumb": "contents/B-story/5-OctapusBackyardHome/B-5_007_image_model-6_thumb_focus.JPG"
+  },
+  {
+    "postId": "B-5",
+    "workNumber": "B-5_008",
+    "category": "story",
+    "order": 5,
+    "type": "image",
+    "srcPath": "contents/B-story/5-OctapusBackyardHome/B-5_008_image_render-1_scale2.0.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 2.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/B-story/5-OctapusBackyardHome/B-5_008_image_render-1_scale2.0_thumb.png",
+    "srcPathMobileThumb": "contents/B-story/5-OctapusBackyardHome/B-5_008_image_render-1_scale2.0_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/B-story/5-OctapusBackyardHome/B-5_008_image_render-1_scale2.0_thumb_gallery.png"
+  },
+  {
+    "postId": "B-5",
+    "workNumber": "B-5_009",
+    "category": "story",
+    "order": 5,
+    "type": "image",
+    "srcPath": "contents/B-story/5-OctapusBackyardHome/B-5_009_image_render-2_scale2.0.png",
+    "srcPathDark": null,
+    "showInMain": true,
+    "mainDisplayScale": 2.0,
+    "caption": {
+      "ko": "",
+      "en": ""
+    },
+    "detailCaption": {
+      "ko": "",
+      "en": ""
+    },
+    "link": null,
+    "tags": [],
+    "srcPathThumb": "contents/B-story/5-OctapusBackyardHome/B-5_009_image_render-2_scale2.0_thumb.png",
+    "srcPathMobileThumb": "contents/B-story/5-OctapusBackyardHome/B-5_009_image_render-2_scale2.0_thumb_mobile.png",
+    "srcPathGalleryThumb": "contents/B-story/5-OctapusBackyardHome/B-5_009_image_render-2_scale2.0_thumb_gallery.png"
   }
 ]

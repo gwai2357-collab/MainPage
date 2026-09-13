@@ -22,6 +22,11 @@ function setup() {
     canvas.parent('canvas-container');
     lastFrameTime = millis();
 
+    // 💡 발열/배터리 대응 — sketch.js와 동일한 이유로 여기서도 캔버스 해상도/프레임 속도 상한을
+    // 둔다(자세한 이유는 sketch.js의 동일 주석 참고).
+    pixelDensity(min(window.devicePixelRatio || 1, 2));
+    frameRate(60);
+
     // 💡 sketch.js와 동일한 이유로 여기서도 적용 — draw()가 매 프레임 다시 그리므로 실패해도
     // catch로 조용히 폴백 시스템 폰트를 쓴다.
     if (document.fonts && document.fonts.ready) {

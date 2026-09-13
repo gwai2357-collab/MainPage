@@ -65,7 +65,11 @@ DARK_RE = re.compile(r'_dark(?=\.[^.]+$)', re.IGNORECASE)
 # 별개의 "표시용 사본"일 뿐이라, 스캔 결과(=srcPath로 채택될 후보)에서 반드시 제외해야
 # workNumber당 "이미지가 두 개 발견됨" 오탐이나, 원본 대신 썸네일이 srcPath로 채택되는
 # 사고를 막을 수 있다.
-THUMB_RE = re.compile(r'_thumb(?=\.[^.]+$)', re.IGNORECASE)
+# 💡 [버그 수정] "_thumb.ext"만 잡던 예전 패턴은 이후 generate_thumbnails.py가 추가한
+# "_thumb_gallery"/"_thumb_mobile"/"_thumb_focus" 변형(과 다크 버전인 "_dark_thumb_*")을
+# 못 걸러내서, 매 실행마다 "이미지가 두 개 이상 발견됨" 오탐 경고가 대량으로 나고 있었다.
+# "_thumb" 뒤에 "_아무이름"이 더 붙어도(확장자 직전까지) 전부 파생 파일로 인정한다.
+THUMB_RE = re.compile(r'_thumb(?:_[A-Za-z]+)?(?=\.[^.]+$)', re.IGNORECASE)
 
 
 def parse_workNumber_from_filename(filename):

@@ -694,6 +694,11 @@ let photoMagnify = {
     pressX: 0, pressY: 0, // 누르기 시작한 지점(줌 보정된 화면 좌표) — 최초 확대 중심 계산용
     lastMouseX: 0, lastMouseY: 0 // 드래그 팬 계산용 직전 프레임 마우스 위치
 };
+// 💡 돋보기를 지원하는 포커스 종류 — 일반 사진과 플립북(현재 프레임 이미지를 잘라서 확대).
+// 명함(businessCard)은 앞/뒷면 전환이 따로 있어 제외한다.
+function isMagnifiableFocusKind() {
+    return focusedKind === 'photo' || focusedKind === 'flipbook';
+}
 
 let chunkMemory = {};
 // 💡 메모리 최적화 §1 — 청크 인덱스 -> 그 청크가 사용했던(globalTextureCache에 캐시됐을 수
@@ -826,6 +831,17 @@ function setup() {
     let canvas = createCanvas(windowWidth, windowHeight);
     canvas.parent('canvas-container');
     lastFrameTime = millis();
+
+    // 💡 발열/배터리 대응 — p5 기본값은 기기 devicePixelRatio를 그대로 캔버스 해상도로 쓴다.
+    // 레티나/고밀도 폰(2~3배)에서는 화면에 보이는 크기보다 실제로 그리는 픽셀 수가 4~9배가 돼서,
+    // 매 프레임 전체 화면을 새로 그리는 이 사이트 구조(P2D, background()로 전체 재도색)와 맞물려
+    // GPU 부담이 커진다 — 2배로 상한을 둔다(육안 화질 차이는 거의 없음). devicePixelRatio가 아예
+    // 없는 환경(구형 브라우저 등)은 1로 안전하게 폴백.
+    pixelDensity(min(window.devicePixelRatio || 1, 2));
+    // 💡 같은 이유로 프레임 속도도 60으로 상한 — 주사율이 90/120Hz인 기기에서 화면 주사율에 맞춰
+    // 그만큼 더 자주 다시 그리던 것을 막는다(이 사이트 콘텐츠 특성상 60fps 이상은 체감 차이가
+    // 거의 없다).
+    frameRate(60);
 
     // 💡 draw()가 매 프레임 다시 그리는 구조라, 폰트가 조금 늦게 로드돼도 로드 완료 즉시
     // 다음 프레임부터 자동 반영된다 — document.fonts.ready는 초반 몇 프레임의 폰트 깜빡임을
@@ -1010,12 +1026,15 @@ function setup() {
         rawMemoData = memoData || [];
         rawContentData = contentData;
         mainDisplayPool = [];
+        // 💡 _poolId — 청크 생성 시 "최근에 어디서 나왔는지" 추적하기 위한 안정적인 고유 키.
+        // 원본 데이터(content.json 등)마다 id 스키마가 제각각이라, 풀에 들어가는 순서(배열 인덱스)를
+        // 그대로 쓴다 — 풀 자체는 로드 후 다시 안 바뀌므로 세션 내내 안정적이다.
         rawContentData.forEach(d => {
-            if (d.showInMain !== false) mainDisplayPool.push({ renderKind: 'image', ...d });
+            if (d.showInMain !== false) mainDisplayPool.push({ renderKind: 'image', ...d, _poolId: mainDisplayPool.length });
         });
         rawFlipbookData.forEach(fb => {
             if (fb.showInMain !== false && fb.frames && fb.frames.length > 0) {
-                mainDisplayPool.push({ renderKind: 'flipbook', ...fb });
+                mainDisplayPool.push({ renderKind: 'flipbook', ...fb, _poolId: mainDisplayPool.length });
             }
         });
         // 💡 타이핑 플립북은 Flipbook과 마찬가지로 MAIN 모드 전용 소스 — buildFiniteGallery()의
@@ -1030,7 +1049,7 @@ function setup() {
         // 💡 메모장도 타이핑 플립북과 동일하게 MAIN 전용 — GALLERY 풀에는 넣지 않는다.
         rawMemoData.forEach(m => {
             if (m.showInMain !== false && m.text) {
-                mainDisplayPool.push({ renderKind: 'memo', ...m });
+                mainDisplayPool.push({ renderKind: 'memo', ...m, _poolId: mainDisplayPool.length });
             }
         });
         pebbleCommentsData = commentsData || [];
@@ -1302,18 +1321,19 @@ function buildFiniteGallery() {
     }
 }
 
-// 💡 모바일에서 사진(renderKind:'image') 등장 빈도를 조금 올린다 — 요청 반영. pickWeightedFromPool()에서 소비.
+// 💡 모바일에서 사진/플립북(renderKind:'image'|'flipbook') 등장 빈도를 조금 올린다 — 요청 반영
+// (처음엔 사진만이었는데, 플립북도 포함하는 것으로 정정). pickWeightedFromPool()에서 소비.
 const MOBILE_IMAGE_FREQUENCY_BOOST = 1.5;
 
 // 💡 통합 풀에서 완전 균등(random())이 아니라 가중치를 적용해서 하나 뽑는다 — 타이핑 플립북는
-// TYPING_FLIPBOOK_FREQUENCY_WEIGHT를 곱해 등장 빈도를 낮추고, 모바일에서는 사진(image)에
+// TYPING_FLIPBOOK_FREQUENCY_WEIGHT를 곱해 등장 빈도를 낮추고, 모바일에서는 사진/플립북에
 // MOBILE_IMAGE_FREQUENCY_BOOST를 곱해 등장 빈도를 높인다(그 외 항목은 가중치 1.0, 기존과 동일).
 function pickWeightedFromPool(pool) {
     let totalWeight = 0;
     let weights = pool.map(item => {
         let w = 1.0;
         if (item.renderKind === 'typingFlipbook') w = TYPING_FLIPBOOK_FREQUENCY_WEIGHT;
-        else if (window.isNarrowViewport && item.renderKind === 'image') w = MOBILE_IMAGE_FREQUENCY_BOOST;
+        else if (window.isNarrowViewport && (item.renderKind === 'image' || item.renderKind === 'flipbook')) w = MOBILE_IMAGE_FREQUENCY_BOOST;
         totalWeight += w;
         return w;
     });
@@ -1324,6 +1344,27 @@ function pickWeightedFromPool(pool) {
         if (r < acc) return pool[i];
     }
     return pool[pool.length - 1]; // 부동소수점 오차로 못 걸리는 경우를 위한 안전망
+}
+
+// 💡 사진 중복 등장 방지(A+D 통합) — 활성 청크 창(±2, 최대 5청크가 동시에 떠 있음)은 물론, 화면
+// 밖으로 나간 직후에도 곧바로 다시 나오지 않도록, 같은 항목이 "최근 몇 청크 안에서" 나왔으면
+// 이번엔 후보에서 빼고 뽑는다. 거리 기준(청크 인덱스 차이) 하나로 두 요구사항을 함께 만족한다 —
+// MIN_REAPPEAR_CHUNK_GAP(4)은 활성 창의 최대 폭(currentChunk±2, 즉 두 청크가 동시에 활성 창에
+// 들어갈 수 있는 최대 차이 4)보다 크거나 같게 잡아서, "동시에 두 번 보임"과 "떠나자마자 바로
+// 재등장"을 하나의 메커니즘으로 같이 막는다.
+const MIN_REAPPEAR_CHUNK_GAP = 4;
+let poolItemLastChunk = {}; // _poolId → 가장 최근에 배치됐던 chunkIndex
+
+function pickWeightedFromPoolAvoidingRecent(pool, chunkIndex) {
+    let eligible = pool.filter(item => {
+        let last = poolItemLastChunk[item._poolId];
+        return last === undefined || Math.abs(chunkIndex - last) >= MIN_REAPPEAR_CHUNK_GAP;
+    });
+    // 💡 후보가 다 걸러지면(풀이 작거나 청크당 개수가 많을 때) 빈 청크가 생기는 것보다 중복을
+    // 허용하는 쪽이 낫다 — 원래 풀 전체로 폴백.
+    let source = pickWeightedFromPool(eligible.length > 0 ? eligible : pool);
+    poolItemLastChunk[source._poolId] = chunkIndex;
+    return source;
 }
 
 // 💡 [min,max) 구간에서 이미 배치된 좌표들(placedPositions)과 minGap 이상 떨어진 값을 뽑는다.
@@ -1368,8 +1409,10 @@ function generateChunk(chunkIndex) {
     for (let i = 0; i < numItems; i++) {
         // 💡 통합 풀에서 1회 선택 — 타이핑 플립북만 TYPING_FLIPBOOK_FREQUENCY_WEIGHT만큼 가중치를
         // 낮춰서 뽑고(등장 빈도 조절), 나머지는 기존과 동일하게 순수 개수 비율대로 고른다.
+        // 같은 항목이 최근 청크(MIN_REAPPEAR_CHUNK_GAP 이내)에서 이미 나왔으면 이번엔 후보에서
+        // 뺀다(활성 창 안 동시 중복 + 화면을 벗어나자마자 재등장 방지, 둘 다 이 하나로 처리).
         // "고른 걸 어떻게 그릴지"는 아래에서 source.renderKind로 분기한다.
-        let source = pickWeightedFromPool(mainDisplayPool);
+        let source = pickWeightedFromPoolAvoidingRecent(mainDisplayPool, chunkIndex);
         // 💡 데스크탑: pX가 곧 가로 스크롤 축 좌표(rawX)라 여기서 간격 검사 대상. 모바일: pX는 화면
         // 폭 안에 가둔 "가로 위치"일 뿐 스크롤 축이 아니라 간격 검사 대상이 아니고, 실제 스크롤
         // (세로 이동)을 담당하는 scrollAxisPos 쪽이 간격 검사 대상이다.
@@ -1417,9 +1460,11 @@ function generateChunk(chunkIndex) {
             fb.framePaths = (source.framesThumb && source.framesThumb.length === source.frames.length)
                 ? source.framesThumb : source.frames;
             fb._framesRequested = new Array(source.frames.length).fill(false);
-            // 💡 지연 로딩(메모리 최적화) — 첫 프레임만 즉시 요청하고, 나머지는 실제로 스크러빙해서
-            // 그 인덱스 근처에 다다랐을 때 Flipbook.update()/updateByScrollY()가 그때그때 요청한다.
-            // 스크러빙하지 않고 그냥 지나치면 frames[0] 외엔 네트워크 요청 자체가 발생하지 않는다.
+            // 💡 지연 로딩(메모리 최적화) — 청크가 생성되는 즉시 처음 몇 장(FLIPBOOK_PRELOAD_RADIUS,
+            // Flipbook.js 참고 — 스크러빙 중 로딩이 못 따라와 검게 깜빡이는 것을 줄이기 위해 1→3으로
+            // 넓힘)을 미리 요청해두고, 나머지는 실제로 스크러빙해서 그 인덱스 근처에 다다랐을 때
+            // Flipbook.update()/updateByScrollY()가 그때그때 요청한다. 끝까지 스크러빙하지 않으면
+            // 전체 프레임을 다 받지는 않는다(여전히 전량 로드는 아님).
             fb._ensureFramesLoaded(0);
 
             // 💡 Flipbook은 imageMode(CENTER)로 그려져서 y가 "중심"인데, random(120, height-baseDim-150)은
@@ -1992,7 +2037,14 @@ function draw() {
     // 써서 손을 뗀 뒤 PC보다 더 오래/멀리 미끄러진다. 정지 임계값(0.05)은 PC와 동일. 터치 중일
     // 때는 touchMoved()가 직접 갱신하므로 건너뛴다.
     if (window.isNarrowViewport && !mobileTouchScrollActive) {
-        if (abs(mobileScrollVelocity) > 0.05) {
+        // 💡 모바일 자동재생 — 데스크톱(offsetX -= AUTO_SCROLL_SPEED)과 동일한 속도로, 세로 스크롤
+        // 세계를 계속 아래로(=콘텐츠가 위로 흘러가며 더 아래쪽 내용이 드러나는 방향, touchMoved()의
+        // "손가락을 위로 밀면 사진도 위로" 관례와 동일한 부호) 내려간다. 데스크톱과 동일하게 MAIN
+        // 모드 전용(갤러리/포커스/모달 중엔 멈춤 — isMobileMainScrollTarget()이 이미 그 조건들을 포함).
+        if (window.isAutoPlaying && isMobileMainScrollTarget()) {
+            mobileScrollOffset -= AUTO_SCROLL_SPEED;
+            mobileScrollVelocity = 0; // 수동 스와이프 관성과 뒤섞이지 않도록 리셋
+        } else if (abs(mobileScrollVelocity) > 0.05) {
             // 💡 GALLERY 모드는 offsetY가 스크롤 대상이므로 관성도 거기로 흘려줘야 한다
             if (window.isGalleryMode) { offsetY += mobileScrollVelocity; }
             else { mobileScrollOffset += mobileScrollVelocity; }
@@ -2153,54 +2205,76 @@ function draw() {
                 // 💡 모바일: 가로는 화면 폭 안에 고정, 세로 스크롤 위치가 화면 1/2선을 지나는 정도로 프레임이 넘어간다
                 drawX = fbItem.rawX;
                 drawY = (height / 2) + (fbItem.scrollAxisPos - mobileCamPos) * fbItem.scrollFactor;
-                fbItem.fbInstance.updateByScrollY(drawY);
             } else {
                 drawX = (width / 2) + (fbItem.rawX - camWorldX) * fbItem.scrollFactor;
                 // 💡 fbItem.fbInstance.y는 생성자에 항상 고정값(100)으로 넘긴 값이라 모든 플립북이
                 // 같은 높이에 나오던 원인이었다 — generateChunk()에서 아이템별로 이미 랜덤하게
                 // 뽑아둔 fbItem.y(이미지가 b.y를 쓰는 것과 동일한 필드)를 대신 써야 한다.
                 drawY = fbItem.y;
-
-                let scrubDrawX = drawX;
-                if (fbItem === focusedBox && focusedKind === 'flipbook') {
-                    // 💡 사진 포커스와 동일한 원리를 공유 — 다만 크기는 별도 필드가 아니라
-                    // fbInstance.scale 자체를 lerp로 조작한다. update()(스크럽 범위 계산)/
-                    // getRenderItems()(실제 그리기)/getCollisionBox()가 전부 이 scale 하나를
-                    // 참조하므로, 확대된 상태에서도 마우스 위치 ↔ 프레임 매핑이 시각 크기와
-                    // 항상 정확히 일치한다 — 확대 중에도 플립북 스크러빙이 그대로 동작하는 이유.
-                    if (fbItem._focusNaturalScale === undefined) fbItem._focusNaturalScale = fbItem.fbInstance.scale;
-                    let img0 = fbItem.fbInstance.frames[0];
-                    let targetScale = fbItem._focusNaturalScale;
-                    let targetCx = drawX, targetCy = drawY;
-                    if (!isClosingFocus && img0) {
-                        let naturalSize = fbItem.fbInstance._getDisplaySize(img0);
-                        let aspect = naturalSize.w / naturalSize.h;
-                        let maxW = width * 0.6, maxH = height * 0.6;
-                        let targetW = maxW, targetH = maxW / aspect;
-                        if (targetH > maxH) { targetH = maxH; targetW = maxH * aspect; }
-                        targetScale = targetW / img0.width;
-                        targetCx = width / 2; targetCy = height * 0.44;
-                    }
-                    fbItem.fbInstance.scale = lerp(fbItem.fbInstance.scale, targetScale, 0.18);
-                    fbItem._focusCx = lerp(fbItem._focusCx ?? drawX, targetCx, 0.18);
-                    fbItem._focusCy = lerp(fbItem._focusCy ?? drawY, targetCy, 0.18);
-                    scrubDrawX = fbItem._focusCx;
-
-                    if (isClosingFocus &&
-                        abs(fbItem.fbInstance.scale - fbItem._focusNaturalScale) < 0.01 &&
-                        abs(fbItem._focusCx - drawX) < 1 && abs(fbItem._focusCy - drawY) < 1) {
-                        fbItem.fbInstance.scale = fbItem._focusNaturalScale;
-                        delete fbItem._focusNaturalScale; delete fbItem._focusCx; delete fbItem._focusCy;
-                        delete fbItem._focusOriginCx; delete fbItem._focusCloseBtnHit; delete fbItem._focusMoreBtnHit;
-                        focusedBox = null;
-                        focusedKind = null;
-                        isClosingFocus = false;
-                    }
-                }
-                fbItem.fbInstance.update(flipbookScrubX, scrubDrawX);
             }
+
+            // 💡 플립북 확대(포커스) — 사진 포커스와 동일한 원리를 PC/모바일 공통으로 쓴다. 크기는
+            // 별도 필드가 아니라 fbInstance.scale 자체를 lerp로 조작한다. getRenderItems()(실제
+            // 그리기)/getCollisionBox()가 전부 이 scale 하나를 참조하므로 시각 크기와 판정 크기가
+            // 항상 일치한다.
+            let isFocusedFbNow = (fbItem === focusedBox && focusedKind === 'flipbook');
+            if (isFocusedFbNow) {
+                if (fbItem._focusNaturalScale === undefined) fbItem._focusNaturalScale = fbItem.fbInstance.scale;
+                let img0 = fbItem.fbInstance.frames[0];
+                let targetScale = fbItem._focusNaturalScale;
+                let targetCx = drawX, targetCy = drawY;
+                if (!isClosingFocus && img0) {
+                    let aspect = img0.width / img0.height;
+                    // #모바일 💡 사진 포커스(맥스 W/H 비율)와 동일하게, 화면 자체가 작은 모바일에서는
+                    // 더 큰 비율을 차지하도록 한다.
+                    let maxW = width * (window.isNarrowViewport ? 0.92 : 0.6);
+                    let maxH = height * (window.isNarrowViewport ? 0.78 : 0.6);
+                    let targetW = maxW, targetH = maxW / aspect;
+                    if (targetH > maxH) { targetH = maxH; targetW = maxH * aspect; }
+                    targetScale = targetW / img0.width;
+                    targetCx = width / 2; targetCy = height * 0.44;
+                }
+                fbItem.fbInstance.scale = lerp(fbItem.fbInstance.scale, targetScale, 0.18);
+                fbItem._focusCx = lerp(fbItem._focusCx ?? drawX, targetCx, 0.18);
+                fbItem._focusCy = lerp(fbItem._focusCy ?? drawY, targetCy, 0.18);
+
+                if (isClosingFocus &&
+                    abs(fbItem.fbInstance.scale - fbItem._focusNaturalScale) < 0.01 &&
+                    abs(fbItem._focusCx - drawX) < 1 && abs(fbItem._focusCy - drawY) < 1) {
+                    fbItem.fbInstance.scale = fbItem._focusNaturalScale;
+                    delete fbItem._focusNaturalScale; delete fbItem._focusCx; delete fbItem._focusCy;
+                    delete fbItem._focusOriginCx; delete fbItem._focusOriginCy; delete fbItem._focusScrubAnchorX;
+                    delete fbItem._focusCloseBtnHit; delete fbItem._focusMoreBtnHit;
+                    focusedBox = null;
+                    focusedKind = null;
+                    isClosingFocus = false;
+                    isFocusedFbNow = false;
+                }
+            }
+
+            // 💡 프레임 넘김 규칙(요청 반영):
+            //  - 평소(포커스 아님): 기존대로 커서 X(PC) / 스크롤 통과 위치(모바일)로 넘어간다.
+            //  - 포커스 중: 포커스를 연 시점의 커서 X(_focusScrubAnchorX)가 첫 프레임이고, 거기서
+            //    오른쪽으로 움직일수록 다음 프레임으로 넘어간다. 모바일도 포커스 중엔 세로 스크롤이
+            //    멈춰있으므로 동일하게 가로(터치 X) 기준으로 넘긴다.
+            //  - 돋보기로 확대 중: 그 프레임에 고정한다(좌우로 움직여도 안 바뀜) — 확대해서 자세히
+            //    들여다보는 중에 프레임이 바뀌면 곤란하므로.
+            let isMagnifyingNow = isFocusedFbNow && photoMagnify.level > 1.001;
+            if (!isMagnifyingNow) {
+                if (isFocusedFbNow) {
+                    fbItem.fbInstance.updateFromAnchor(flipbookScrubX, fbItem._focusScrubAnchorX ?? drawX);
+                } else if (window.isNarrowViewport) {
+                    fbItem.fbInstance.updateByScrollY(drawY);
+                } else {
+                    fbItem.fbInstance.update(flipbookScrubX, drawX);
+                }
+            }
+
             fbItem._lastDrawX = drawX;
             fbItem._lastDrawY = drawY;
+            // 💡 장애물 등록은 항상 자연 위치(drawX/drawY) 기준 — 포커스 중 확대된 화면상 위치가
+            // 아니라, 월드 속 원래 자리를 기준으로 캐릭터가 피해 다니게 한다(포커스 중엔 배경 조작
+            // 자체가 멈춰있어 원래 자리도 화면 근처에 그대로 있다).
             let fbBox = fbItem.fbInstance.getCollisionBox(drawX, drawY);
             if (fbBox) { fbBox.id = fbItem.id; allObstacles.push(fbBox); }
         }
@@ -2498,10 +2572,22 @@ function draw() {
         }
     }
 
+    // 💡 플립북은 포커스 중에도 좌우로 움직여 프레임을 넘기는 동작이 있어서, "넘기려고 누른 채
+    // 옆으로 끄는 것"이 길게-누름으로 오인되면 안 된다 — 누르기 시작한 지점에서 이만큼 벗어나면
+    // 이번 누름의 길게-누름 판정은 취소한다(일반 사진은 넘김 동작이 없으므로 기존 그대로 둔다).
+    if (focusedKind === 'flipbook' && !photoMagnify.triggered && photoMagnify.pressStartTime > 0) {
+        const FLIPBOOK_MAGNIFY_CANCEL_DIST = 12;
+        let curFx = (mouseX - width / 2) / zoomLevel + width / 2;
+        let curFy = (mouseY - height / 2) / zoomLevel + height / 2;
+        if (dist(curFx, curFy, photoMagnify.pressX, photoMagnify.pressY) > FLIPBOOK_MAGNIFY_CANCEL_DIST) {
+            photoMagnify.pressStartTime = 0;
+        }
+    }
+
     // 💡 포커스된 사진 위를 길게 누르고 있으면(짧은 클릭이 아니라) 그 지점을 중심으로 사진
     // 자체를 돋보기처럼 확대하고, 누른 채 움직이면 확대된 화면을 드래그(패닝)하며, 손을
-    // 떼면 원래 크기로 되돌아온다 — 지금은 일반 사진(kind:'photo')에서만 지원한다.
-    if (focusedBox && focusedKind === 'photo' && !isClosingFocus && mouseIsPressed &&
+    // 떼면 원래 크기로 되돌아온다 — 일반 사진과 플립북 둘 다 지원한다(요청 반영).
+    if (focusedBox && isMagnifiableFocusKind() && !isClosingFocus && mouseIsPressed &&
         !photoMagnify.triggered && photoMagnify.pressStartTime > 0 &&
         millis() - photoMagnify.pressStartTime > PHOTO_MAGNIFY_LONG_PRESS_MS) {
         photoMagnify.triggered = true;
@@ -2515,7 +2601,7 @@ function draw() {
         photoMagnify.lastMouseY = mouseY;
     }
     if (photoMagnify.active) {
-        if (mouseIsPressed && focusedBox && focusedKind === 'photo' && !isClosingFocus) {
+        if (mouseIsPressed && focusedBox && isMagnifiableFocusKind() && !isClosingFocus) {
             let box = getFocusedItemVisualBox();
             if (box && box.w > 0 && box.h > 0 && photoMagnify.level > 1.001) {
                 // 💡 화면 이동량을 canvas 자체 zoomLevel과 확대 배율로 나눠 사진 로컬(0~1)
@@ -2701,11 +2787,12 @@ function draw() {
         for (let b of boxes) {
             if (b.x + b.w > viewportLeft && b.x < viewportRight) {
                 let isFocused = (b === focusedBox);
-                // 💡 drawing(도면) 타입은 장애물 목록에서도 빠져서 캐릭터가 밟고 지나갈 수 있는데,
-                // 렌더링 순서(y-정렬)는 일반 사진과 똑같이 취급돼서 캐릭터가 그 위를 지나가도
-                // 도면에 가려 안 보이는 경우가 있었다 — "밟고 지나갈 수 있다"는 의도에 맞게
-                // 아주 작은(=늘 먼저 그려지는) 정렬키를 줘서 캐릭터가 항상 도면 위에 그려지게 한다.
-                let sortY = isFocused ? 50000000 : (b.type === 'drawing' ? (-999999 + b.y) : b.y + b.h / 2);
+                // 💡 drawing(도면)도 일반 사진과 동일하게 y-정렬로 경쟁한다(요청 반영) — 위쪽에
+                // 있는 도면이 아래쪽 사진을 자연스럽게 덮을 수도 있다. 부작용: drawing은 장애물
+                // 목록에서 빠져서 캐릭터가 그 위를 밟고 지나갈 수 있는데, 이제 캐릭터가 도면보다
+                // 먼저 그려지는 위치에 있으면 도면에 가려 잠깐 안 보일 수 있다(예전엔 이걸 막으려고
+                // drawing에 항상 맨 뒤로 가는 정렬키를 강제했었음).
+                let sortY = isFocused ? 50000000 : b.y + b.h / 2;
                 renderQueue.push({
                     y: sortY,
                     render: () => {
@@ -2777,7 +2864,10 @@ function draw() {
                 // 💡 플립북도 일반 이미지(boxes)와 동일하게 우하단 캡션을 표시한다 — 단 포커스
                 // 중엔 drawFocusedPhotoUI()가 아래쪽에 훨씬 긴 캡션을 따로 그려주므로 생략.
                 let captionText = isFocused ? "" : getLocalizedText(fb.caption);
-                let fbRenderItems = fb.fbInstance.getRenderItems(drawX, drawY, captionText);
+                // 💡 포커스 중 길게-누름 돋보기(photoMagnify)는 일반 사진과 동일하게 플립북에도
+                // 적용한다 — 현재 프레임 이미지의 일부만 잘라 그리도록 상태를 그대로 넘긴다.
+                let fbMagnify = (isFocused && photoMagnify.level > 1.001) ? photoMagnify : null;
+                let fbRenderItems = fb.fbInstance.getRenderItems(drawX, drawY, captionText, fbMagnify);
                 if (isFocused) {
                     // 💡 사진 포커스와 동일하게 항상 맨 위에 그리고, 그 직후에 X/캡션/More UI를 이어서 그린다.
                     fbRenderItems.forEach(item => {
@@ -2785,6 +2875,10 @@ function draw() {
                         let originalRender = item.render;
                         item.render = () => {
                             originalRender();
+                            if (fbMagnify) {
+                                let mbox = fb.fbInstance.getCollisionBox(drawX, drawY);
+                                if (mbox) drawPhotoMagnifyMinimap(fb.fbInstance.frames[fb.fbInstance.currentFrame], mbox.x, mbox.y);
+                            }
                             if (!isClosingFocus) {
                                 let box = fb.fbInstance.getCollisionBox(drawX, drawY);
                                 if (box) drawFocusedPhotoUI(fb, box.x, box.y, box.w, box.h);
@@ -3020,7 +3114,18 @@ function openFocusOn(kind, ref) {
         let fb = ref;
         fb._focusNaturalScale = fb.fbInstance.scale;
         fb._focusCx = fb._lastDrawX; fb._focusCy = fb._lastDrawY;
+        // 💡 포커스를 열면 항상 첫 프레임부터 보여주고(요청 반영), 지금 커서 위치를 "첫 프레임"의
+        // 기준점으로 잡아둔다 — 여기서 오른쪽으로 움직일수록 다음 프레임으로 넘어간다
+        // (Flipbook.updateFromAnchor 참고).
+        fb.fbInstance.currentFrame = 0;
+        fb.fbInstance._ensureFramesLoaded(0);
+        fb._focusScrubAnchorX = (mouseX - width / 2) / zoomLevel + width / 2;
+        // 💡 [버그 수정] _focusOriginCy가 빠져 있으면(모바일 세로 밀림 분기가 참조하는 값) 다른
+        // 사진들의 이웃 밀림 계산이 undefined - originCy로 NaN이 되어(map()에 NaN 전달 경고 발생,
+        // 실측으로 확인) 화면의 다른 사진들이 전부 NaN 위치로 튀는 문제가 있었다 — photo/businessCard
+        // 포커스는 이미 origin X/Y를 둘 다 채우고 있었는데 flipbook만 X만 채우고 있었다.
         fb._focusOriginCx = fb._lastDrawX;
+        fb._focusOriginCy = fb._lastDrawY;
     } else if (kind === 'businessCard') {
         // 💡 명함은 boxes 배열의 photo와 필드 구조는 같되(x/y 코너 대신) cx/cy 중심 좌표로
         // 위치를 갖는 소품이라 시딩 방식만 다르다 — 이후 애니메이션/렌더는 photo와 동일 취급.
@@ -3051,7 +3156,8 @@ function resetCurrentFocusInstantly() {
         let fb = focusedBox;
         if (fb._focusNaturalScale !== undefined) fb.fbInstance.scale = fb._focusNaturalScale;
         delete fb._focusNaturalScale; delete fb._focusCx; delete fb._focusCy;
-        delete fb._focusOriginCx; delete fb._focusCloseBtnHit; delete fb._focusMoreBtnHit;
+        delete fb._focusOriginCx; delete fb._focusOriginCy; delete fb._focusScrubAnchorX;
+        delete fb._focusCloseBtnHit; delete fb._focusMoreBtnHit;
     }
 }
 
@@ -3094,7 +3200,12 @@ function findFocusSwitchTarget(mx, my) {
         // 기준으로 계산해야, 실제로 보이는 자리를 클릭했을 때 정확히 인식된다.
         let pushX = (b._focusPushX || 0) + (b._charPushX || 0);
         let pushY = (b._focusPushY || 0) + (b._charPushY || 0);
-        candidates.push({ kind: 'photo', x: b.x + pushX, y: b.y + pushY, w: b.w, h: b.h, depthY: b.cy, ref: b });
+        // 💡 히트박스 우선순위(요청 반영) — 렌더 순서(y-정렬)는 도면도 사진과 동등하게 경쟁하지만,
+        // 클릭/전환 판정은 겹쳤을 때 항상 도면이 아닌 쪽이 먼저 잡히도록 도면만 낮춘다(도면 위에
+        // 사진이 시각적으로 가려져도 클릭은 그 사진으로 통과시키기 위함). 갤러리 타일은 type이
+        // 없어 이 조건이 항상 false라 영향 없음.
+        let hitDepthY = b.type === 'drawing' ? (-999999 + b.cy) : b.cy;
+        candidates.push({ kind: 'photo', x: b.x + pushX, y: b.y + pushY, w: b.w, h: b.h, depthY: hitDepthY, ref: b });
     }
     // 💡 플립북(별도 인스턴스 기반 확대)은 GALLERY 모드엔 없다 — 갤러리 항목은 renderKind가
     // 'flipbook'이어도 galleryItems 안의 평범한 사진 카드 하나일 뿐(대표 프레임 한 장만 표시).
@@ -3139,10 +3250,10 @@ function mousePressed(event) {
         let onCloseBtn = hitClose && dist(fx, fy, hitClose.x, hitClose.y) < hitClose.r + 4;
         let onMoreBtn = hitMore && fx >= hitMore.x && fx <= hitMore.x + hitMore.w &&
                         fy >= hitMore.y && fy <= hitMore.y + hitMore.h;
-        // 💡 X/More 버튼이 아니라 확대된 사진(일반 사진만 — 플립북은 이번 범위 밖) 위를 누르기
-        // 시작한 것이면, 길게-누름 판정을 위한 타이머를 시작한다(실제 발동은 draw()의 매 프레임
-        // 체크에서 처리 — mousePressed는 한 번만 호출되고 누르고 있는 동안 반복 호출되지 않는다).
-        if (!onCloseBtn && !onMoreBtn && focusedKind === 'photo' && isClickInsideFocusedItem(fx, fy)) {
+        // 💡 X/More 버튼이 아니라 확대된 사진/플립북 위를 누르기 시작한 것이면, 길게-누름 판정을
+        // 위한 타이머를 시작한다(실제 발동은 draw()의 매 프레임 체크에서 처리 — mousePressed는
+        // 한 번만 호출되고 누르고 있는 동안 반복 호출되지 않는다).
+        if (!onCloseBtn && !onMoreBtn && isMagnifiableFocusKind() && isClickInsideFocusedItem(fx, fy)) {
             photoMagnify.pressStartTime = millis();
             photoMagnify.triggered = false;
             photoMagnify.pressX = fx; photoMagnify.pressY = fy;
@@ -3328,9 +3439,12 @@ function mouseReleased(event) {
             for (let b of boxes) {
                 // 💡 일반 사진(renderKind:'image')과 이미지 플립북은 포커스(확대) 애니메이션 대상 —
                 // 명함/갤러리는 기존처럼 모달로 연다(kind:'media', 아래 참고).
+                // 💡 히트박스 우선순위(요청 반영) — findFocusSwitchTarget()의 candidates와 동일한
+                // 이유로, 도면과 다른 오브젝트가 겹칠 때 도면이 아닌 쪽의 히트박스를 먼저 잡는다.
+                let hitDepthY = b.type === 'drawing' ? (-999999 + b.cy) : b.cy;
                 clickableItems.push({
                     kind: 'photo',
-                    x: b.x, y: b.y, w: b.w, h: b.h, depthY: b.cy,
+                    x: b.x, y: b.y, w: b.w, h: b.h, depthY: hitDepthY,
                     ref: b
                 });
             }

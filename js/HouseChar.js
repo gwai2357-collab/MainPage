@@ -106,8 +106,9 @@ class HouseChar {
         // 목록에 포함시키면 된다 — 모바일 전용 필터를 없애고 PC와 같은 경로를 탄다. 화면 밖 2초
         // 이상(ignorePhotosOffScreen)일 때만 기존처럼 사진을 무시(조약돌/박스만 회피)한다.
         let boxes_ = ignorePhotosOffScreen ? boxes.filter(b => b.id === 'pebble' || b.id === 'boxChar') : boxes;
-        // 💡 모바일은 화면이 좁아 사진이 촘촘해서 기본 속도(baseEasing)로는 굼떠 보인다 — 살짝 올림.
-        const MOBILE_SPEED_BOOST = 1.3;
+        // 💡 모바일은 화면이 좁아 사진이 촘촘해서 기본 속도(baseEasing)로는 굼떠 보인다 — 살짝 올림
+        // (요청 반영으로 1.3→1.6 추가 상향).
+        const MOBILE_SPEED_BOOST = 1.6;
 
         let minBoxDist = Infinity; let targetBox = null; let boxSpeedFactor = 1.0;
         for (let b of boxes_) {
